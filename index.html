@@ -47,10 +47,13 @@
             #hojaCorteDocumento, #hojaCorteDocumento *,
             #hojaRetirosDocumento, #hojaRetirosDocumento *,
             #reporteMensualDoc, #reporteMensualDoc *,
-            #reporteEgresosDoc, #reporteEgresosDoc * {
+            #reporteEgresosDoc, #reporteEgresosDoc *,
+            #petreosDocContainer, #petreosDocContainer *,
+            #transportesDocContainer, #transportesDocContainer *,
+            #comprobanteTicketContainer, #comprobanteTicketContainer * {
                 visibility: visible !important;
             }
-            #hojaCorteDocumento, #hojaRetirosDocumento, #reporteMensualDoc, #reporteEgresosDoc {
+            #hojaCorteDocumento, #hojaRetirosDocumento, #reporteMensualDoc, #reporteEgresosDoc, #petreosDocContainer, #transportesDocContainer, #comprobanteTicketContainer {
                 position: absolute !important;
                 left: 0 !important;
                 top: 0 !important;
@@ -195,6 +198,16 @@
             <button onclick="switchTab('reporteMensualTab')" id="btnReporteMensualTab" class="hidden py-4 px-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-semibold text-sm flex items-center space-x-2 transition">
                 <i class="fa-solid fa-file-invoice-dollar text-slate-400"></i>
                 <span>Reportes</span>
+                <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700 font-bold uppercase">Admin</span>
+            </button>
+            <button onclick="switchTab('petreosTab')" id="btnPetreosTab" class="hidden py-4 px-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-semibold text-sm flex items-center space-x-2 transition">
+                <i class="fa-solid fa-mountain text-amber-600"></i>
+                <span>Pétreos</span>
+                <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700 font-bold uppercase">Admin</span>
+            </button>
+            <button onclick="switchTab('transportesTab')" id="btnTransportesTab" class="hidden py-4 px-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-semibold text-sm flex items-center space-x-2 transition">
+                <i class="fa-solid fa-truck-moving text-blue-600"></i>
+                <span>Transportes</span>
                 <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700 font-bold uppercase">Admin</span>
             </button>
         </div>
@@ -1308,7 +1321,449 @@
 
         </div>
 
-    </main>
+        <!-- ================= TAB 7: CUENTA BANCARIA / LIBRO DE PÉTREOS (ADMIN EXCLUSIVO) ================= -->
+        <div id="petreosTab" class="hidden space-y-6">
+            <!-- Header Controls Card -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 no-imprimir">
+                <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 uppercase tracking-wide">
+                            <i class="fa-solid fa-mountain mr-1"></i> Módulo Pétreos • Admin
+                        </span>
+                        <h2 class="text-xl font-black text-slate-900">Control Bancario y Operativo de Pétreos</h2>
+                    </div>
+                    <p class="text-xs text-slate-500">Libro mayor tipo cuenta bancaria: ingresos por ventas de materiales pétreos, compras en cantera, gastos operativos y retiros.</p>
+                </div>
+
+                <!-- Botones Principales -->
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                    <button onclick="abrirModalTransaccion('PETREOS', 'manual')" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>Nueva Transacción</span>
+                    </button>
+
+                    <button onclick="abrirModalTransaccion('PETREOS', 'json')" class="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-code"></i>
+                        <span>Importar Factura / JSON</span>
+                    </button>
+
+                    <button onclick="descargarEstadoCuentaExcel('PETREOS')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-excel text-emerald-200"></i>
+                        <span>Excel</span>
+                    </button>
+
+                    <button onclick="descargarEstadoCuentaPDF('PETREOS')" class="bg-rose-700 hover:bg-rose-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-pdf text-rose-200"></i>
+                        <span>PDF</span>
+                    </button>
+
+                    <button onclick="cargarCuentaBancaria('PETREOS', true)" title="Recargar datos" class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Card: Tarjeta de Cuenta Bancaria Pétreos -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="lg:col-span-2 bg-gradient-to-r from-amber-900 via-amber-800 to-amber-950 p-6 rounded-2xl shadow-lg text-white border border-amber-700 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-white opacity-5 text-9xl">
+                        <i class="fa-solid fa-mountain"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-amber-300">Cuenta de Fondos Operativos</span>
+                            <h3 class="text-lg font-black tracking-wide text-white">GRUPO FERROGAR • PÉTREOS</h3>
+                        </div>
+                        <span class="bg-amber-500 bg-opacity-30 border border-amber-400 text-amber-200 text-xs px-2.5 py-1 rounded-full font-bold">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Saldo en Tiempo Real
+                        </span>
+                    </div>
+
+                    <div class="my-4">
+                        <div class="text-xs uppercase font-semibold text-amber-200">Saldo Total Disponible</div>
+                        <div class="text-3xl md:text-5xl font-black tracking-tight text-white mt-1" id="petreosSaldoTotal">$ 0.00</div>
+                    </div>
+
+                    <div class="pt-4 border-t border-amber-700 border-opacity-50 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                        <div>
+                            <span class="text-amber-300 block font-medium">Entradas Acumuladas:</span>
+                            <span class="font-bold text-white text-sm" id="petreosTotalEntradas">$ 0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-amber-300 block font-medium">Salidas Acumuladas:</span>
+                            <span class="font-bold text-white text-sm" id="petreosTotalSalidas">$ 0.00</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <span class="text-amber-300 block font-medium">Estado de Cuenta:</span>
+                            <span class="font-bold text-emerald-300">Activa y Balanceada</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acciones Rápidas del Módulo -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-bolt text-amber-600 mr-1.5"></i> Operaciones Rápidas
+                    </h4>
+                    <div class="space-y-2">
+                        <button onclick="abrirModalTransaccionConTipo('PETREOS', 'ingreso')" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition">
+                            <span class="flex items-center"><i class="fa-solid fa-arrow-down-left mr-2 text-emerald-600"></i> Registrar Venta / Depósito</span>
+                            <span class="text-[10px] bg-emerald-200 px-1.5 py-0.5 rounded font-black">(+) Entrada</span>
+                        </button>
+                        <button onclick="abrirModalTransaccionConTipo('PETREOS', 'egreso')" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition">
+                            <span class="flex items-center"><i class="fa-solid fa-arrow-up-right mr-2 text-rose-600"></i> Registrar Compra / Factura</span>
+                            <span class="text-[10px] bg-rose-200 px-1.5 py-0.5 rounded font-black">(-) Salida</span>
+                        </button>
+                        <button onclick="abrirModalTransaccionConTipo('PETREOS', 'retiro')" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition">
+                            <span class="flex items-center"><i class="fa-solid fa-hand-holding-dollar mr-2 text-amber-600"></i> Realizar Retiro de Fondos</span>
+                            <span class="text-[10px] bg-amber-200 px-1.5 py-0.5 rounded font-black">(-) Retiro</span>
+                        </button>
+                    </div>
+                    <div class="text-[11px] text-slate-400 text-center">
+                        Cada transacción actualiza el saldo y genera comprobante.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros de Período y Estadísticas (Día, Mes, Año, Todo) -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-4 no-imprimir">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="text-xs font-bold text-slate-600">Estadísticas por:</label>
+                        <select id="petreosTipoPeriodo" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800" onchange="cambiarPeriodoCuenta('PETREOS')">
+                            <option value="mes">Por Mes</option>
+                            <option value="dia">Por Día</option>
+                            <option value="anio">Por Año</option>
+                            <option value="todos">Histórico Completo</option>
+                        </select>
+
+                        <!-- Input Fecha Día -->
+                        <div id="wrapPetreosDia" class="hidden">
+                            <input type="date" id="petreosFechaDia" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800" onchange="cargarCuentaBancaria('PETREOS', true)">
+                        </div>
+
+                        <!-- Input Fecha Mes -->
+                        <div id="wrapPetreosMes">
+                            <input type="month" id="petreosFechaMes" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800" onchange="cargarCuentaBancaria('PETREOS', true)">
+                        </div>
+
+                        <!-- Input Fecha Año -->
+                        <div id="wrapPetreosAnio" class="hidden">
+                            <select id="petreosFechaAnio" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800" onchange="cargarCuentaBancaria('PETREOS', true)">
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Buscador de transacciones -->
+                    <div class="w-full sm:w-64">
+                        <div class="relative">
+                            <input type="text" id="petreosSearchInput" placeholder="Buscar concepto, doc, persona..." class="w-full border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs focus:ring-2 focus:ring-amber-500" oninput="filtrarTablaCuenta('PETREOS')">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Tarjetas de Estadísticas del Período -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-emerald-800 flex items-center justify-between">
+                            <span>Ingresos / Depósitos</span>
+                            <i class="fa-solid fa-circle-arrow-down text-emerald-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-emerald-900 mt-1" id="petreosKpiIngresos">$ 0.00</div>
+                    </div>
+
+                    <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-rose-800 flex items-center justify-between">
+                            <span>Compras / Egresos</span>
+                            <i class="fa-solid fa-circle-arrow-up text-rose-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-rose-900 mt-1" id="petreosKpiEgresos">$ 0.00</div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-amber-800 flex items-center justify-between">
+                            <span>Retiros de Fondos</span>
+                            <i class="fa-solid fa-hand-holding-dollar text-amber-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-amber-900 mt-1" id="petreosKpiRetiros">$ 0.00</div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-blue-800 flex items-center justify-between">
+                            <span>Flujo Neto del Período</span>
+                            <i class="fa-solid fa-scale-balanced text-blue-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-blue-900 mt-1" id="petreosKpiNeto">$ 0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Movimientos / Libro Mayor Pétreos -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden" id="petreosDocContainer">
+                <div class="px-5 py-3 border-b border-slate-200 flex justify-between items-center bg-slate-50 text-xs">
+                    <span class="font-bold text-slate-700 flex items-center">
+                        <i class="fa-solid fa-book-bookmark text-amber-600 mr-2"></i> Libro Mayor de Movimientos (Pétreos)
+                    </span>
+                    <span class="text-slate-500 font-medium" id="petreosPeriodoLabel">Mostrando período</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                                <th class="p-3">Folio</th>
+                                <th class="p-3">Fecha</th>
+                                <th class="p-3">Tipo</th>
+                                <th class="p-3">Categoría</th>
+                                <th class="p-3">Detalle / Proveedor / Cliente</th>
+                                <th class="p-3">N° Doc</th>
+                                <th class="p-3">Responsable</th>
+                                <th class="p-3 text-right text-emerald-700">Entrada (+)</th>
+                                <th class="p-3 text-right text-rose-700">Salida (-)</th>
+                                <th class="p-3 text-right">Saldo Resultante</th>
+                                <th class="p-3 text-center no-imprimir">Comprobante</th>
+                            </tr>
+                        </thead>
+                        <tbody id="petreosTableBody" class="divide-y divide-slate-100">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="petreosLoadingState" class="py-12 text-center text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin text-3xl text-amber-600 mb-2"></i>
+                    <p class="text-xs font-semibold">Cargando movimientos de la cuenta de Pétreos...</p>
+                </div>
+
+                <div id="petreosEmptyState" class="hidden py-12 text-center text-slate-400">
+                    <i class="fa-solid fa-receipt text-3xl text-slate-300 mb-2"></i>
+                    <p class="text-xs font-semibold">No se encontraron movimientos registrados en este período.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 8: CUENTA BANCARIA / LIBRO DE TRANSPORTES (ADMIN EXCLUSIVO) ================= -->
+        <div id="transportesTab" class="hidden space-y-6">
+            <!-- Header Controls Card -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 no-imprimir">
+                <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200 uppercase tracking-wide">
+                            <i class="fa-solid fa-truck-moving mr-1"></i> Módulo Transportes • Admin
+                        </span>
+                        <h2 class="text-xl font-black text-slate-900">Control Bancario y Operativo de Transportes</h2>
+                    </div>
+                    <p class="text-xs text-slate-500">Libro mayor tipo cuenta bancaria: ingresos por fletes/acarreos, compras de combustible/gasolina/diésel, mantenimiento y retiros.</p>
+                </div>
+
+                <!-- Botones Principales -->
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                    <button onclick="abrirModalTransaccion('TRANSPORTES', 'manual')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>Nueva Transacción</span>
+                    </button>
+
+                    <button onclick="abrirModalTransaccion('TRANSPORTES', 'json')" class="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-code"></i>
+                        <span>Importar Factura / JSON</span>
+                    </button>
+
+                    <button onclick="descargarEstadoCuentaExcel('TRANSPORTES')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-excel text-emerald-200"></i>
+                        <span>Excel</span>
+                    </button>
+
+                    <button onclick="descargarEstadoCuentaPDF('TRANSPORTES')" class="bg-rose-700 hover:bg-rose-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-pdf text-rose-200"></i>
+                        <span>PDF</span>
+                    </button>
+
+                    <button onclick="cargarCuentaBancaria('TRANSPORTES', true)" title="Recargar datos" class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Card: Tarjeta de Cuenta Bancaria Transportes -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="lg:col-span-2 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-6 rounded-2xl shadow-lg text-white border border-blue-700 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-white opacity-5 text-9xl">
+                        <i class="fa-solid fa-truck-moving"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-blue-300">Cuenta de Fondos Operativos</span>
+                            <h3 class="text-lg font-black tracking-wide text-white">GRUPO FERROGAR • TRANSPORTES</h3>
+                        </div>
+                        <span class="bg-blue-500 bg-opacity-30 border border-blue-400 text-blue-200 text-xs px-2.5 py-1 rounded-full font-bold">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Saldo en Tiempo Real
+                        </span>
+                    </div>
+
+                    <div class="my-4">
+                        <div class="text-xs uppercase font-semibold text-blue-200">Saldo Total Disponible</div>
+                        <div class="text-3xl md:text-5xl font-black tracking-tight text-white mt-1" id="transportesSaldoTotal">$ 0.00</div>
+                    </div>
+
+                    <div class="pt-4 border-t border-blue-700 border-opacity-50 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                        <div>
+                            <span class="text-blue-300 block font-medium">Entradas Acumuladas:</span>
+                            <span class="font-bold text-white text-sm" id="transportesTotalEntradas">$ 0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-blue-300 block font-medium">Salidas Acumuladas:</span>
+                            <span class="font-bold text-white text-sm" id="transportesTotalSalidas">$ 0.00</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <span class="text-blue-300 block font-medium">Estado de Cuenta:</span>
+                            <span class="font-bold text-emerald-300">Activa y Balanceada</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acciones Rápidas del Módulo -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-bolt text-blue-600 mr-1.5"></i> Operaciones Rápidas
+                    </h4>
+                    <div class="space-y-2">
+                        <button onclick="abrirModalTransaccionConTipo('TRANSPORTES', 'ingreso')" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition">
+                            <span class="flex items-center"><i class="fa-solid fa-arrow-down-left mr-2 text-emerald-600"></i> Registrar Flete / Depósito</span>
+                            <span class="text-[10px] bg-emerald-200 px-1.5 py-0.5 rounded font-black">(+) Entrada</span>
+                        </button>
+                        <button onclick="abrirModalTransaccionConTipo('TRANSPORTES', 'egreso')" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition">
+                            <span class="flex items-center"><i class="fa-solid fa-gas-pump mr-2 text-rose-600"></i> Compra Gasolina / Diésel</span>
+                            <span class="text-[10px] bg-rose-200 px-1.5 py-0.5 rounded font-black">(-) Salida</span>
+                        </button>
+                        <button onclick="abrirModalTransaccionConTipo('TRANSPORTES', 'retiro')" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition">
+                            <span class="flex items-center"><i class="fa-solid fa-hand-holding-dollar mr-2 text-amber-600"></i> Realizar Retiro de Fondos</span>
+                            <span class="text-[10px] bg-amber-200 px-1.5 py-0.5 rounded font-black">(-) Retiro</span>
+                        </button>
+                    </div>
+                    <div class="text-[11px] text-slate-400 text-center">
+                        Cada transacción actualiza el saldo y genera comprobante.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros de Período y Estadísticas (Día, Mes, Año, Todo) -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-4 no-imprimir">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="text-xs font-bold text-slate-600">Estadísticas por:</label>
+                        <select id="transportesTipoPeriodo" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800" onchange="cambiarPeriodoCuenta('TRANSPORTES')">
+                            <option value="mes">Por Mes</option>
+                            <option value="dia">Por Día</option>
+                            <option value="anio">Por Año</option>
+                            <option value="todos">Histórico Completo</option>
+                        </select>
+
+                        <!-- Input Fecha Día -->
+                        <div id="wrapTransportesDia" class="hidden">
+                            <input type="date" id="transportesFechaDia" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800" onchange="cargarCuentaBancaria('TRANSPORTES', true)">
+                        </div>
+
+                        <!-- Input Fecha Mes -->
+                        <div id="wrapTransportesMes">
+                            <input type="month" id="transportesFechaMes" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800" onchange="cargarCuentaBancaria('TRANSPORTES', true)">
+                        </div>
+
+                        <!-- Input Fecha Año -->
+                        <div id="wrapTransportesAnio" class="hidden">
+                            <select id="transportesFechaAnio" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800" onchange="cargarCuentaBancaria('TRANSPORTES', true)">
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Buscador de transacciones -->
+                    <div class="w-full sm:w-64">
+                        <div class="relative">
+                            <input type="text" id="transportesSearchInput" placeholder="Buscar concepto, doc, persona..." class="w-full border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500" oninput="filtrarTablaCuenta('TRANSPORTES')">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Tarjetas de Estadísticas del Período -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-emerald-800 flex items-center justify-between">
+                            <span>Ingresos / Depósitos</span>
+                            <i class="fa-solid fa-circle-arrow-down text-emerald-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-emerald-900 mt-1" id="transportesKpiIngresos">$ 0.00</div>
+                    </div>
+
+                    <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-rose-800 flex items-center justify-between">
+                            <span>Compras / Egresos</span>
+                            <i class="fa-solid fa-circle-arrow-up text-rose-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-rose-900 mt-1" id="transportesKpiEgresos">$ 0.00</div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-amber-800 flex items-center justify-between">
+                            <span>Retiros de Fondos</span>
+                            <i class="fa-solid fa-hand-holding-dollar text-amber-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-amber-900 mt-1" id="transportesKpiRetiros">$ 0.00</div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 p-3.5 rounded-xl">
+                        <div class="text-[10px] uppercase font-bold text-blue-800 flex items-center justify-between">
+                            <span>Flujo Neto del Período</span>
+                            <i class="fa-solid fa-scale-balanced text-blue-600"></i>
+                        </div>
+                        <div class="text-base md:text-xl font-extrabold text-blue-900 mt-1" id="transportesKpiNeto">$ 0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Movimientos / Libro Mayor Transportes -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden" id="transportesDocContainer">
+                <div class="px-5 py-3 border-b border-slate-200 flex justify-between items-center bg-slate-50 text-xs">
+                    <span class="font-bold text-slate-700 flex items-center">
+                        <i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i> Libro Mayor de Movimientos (Transportes)
+                    </span>
+                    <span class="text-slate-500 font-medium" id="transportesPeriodoLabel">Mostrando período</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                                <th class="p-3">Folio</th>
+                                <th class="p-3">Fecha</th>
+                                <th class="p-3">Tipo</th>
+                                <th class="p-3">Categoría</th>
+                                <th class="p-3">Detalle / Proveedor / Cliente</th>
+                                <th class="p-3">N° Doc</th>
+                                <th class="p-3">Responsable</th>
+                                <th class="p-3 text-right text-emerald-700">Entrada (+)</th>
+                                <th class="p-3 text-right text-rose-700">Salida (-)</th>
+                                <th class="p-3 text-right">Saldo Resultante</th>
+                                <th class="p-3 text-center no-imprimir">Comprobante</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transportesTableBody" class="divide-y divide-slate-100">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="transportesLoadingState" class="py-12 text-center text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin text-3xl text-blue-600 mb-2"></i>
+                    <p class="text-xs font-semibold">Cargando movimientos de la cuenta de Transportes...</p>
+                </div>
+
+                <div id="transportesEmptyState" class="hidden py-12 text-center text-slate-400">
+                    <i class="fa-solid fa-receipt text-3xl text-slate-300 mb-2"></i>
+                    <p class="text-xs font-semibold">No se encontraron movimientos registrados en este período.</p>
+                </div>
+            </div>
+        </div>
 
     <!-- ================= MODAL 1: HOJA DE CORTE COMPLETA (VISTA HOJA OFICIAL) ================= -->
     <div id="hojaCorteModal" class="fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex items-center justify-center p-2 sm:p-4 hidden overflow-y-auto">
@@ -1711,6 +2166,346 @@
         </div>
     </div>
 
+    <!-- ================= MODAL 5: REGISTRO DE TRANSACCIÓN / FACTURA JSON (PÉTREOS & TRANSPORTES) ================= -->
+    <div id="transaccionCuentaModal" class="fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex items-center justify-center p-3 sm:p-4 hidden overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl my-auto max-h-[94vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b pb-3">
+                <div class="flex items-center space-x-2">
+                    <span id="modalCuentaBadge" class="px-2.5 py-0.5 rounded text-xs font-black uppercase bg-amber-100 text-amber-800 border border-amber-300">
+                        CUENTA PÉTREOS
+                    </span>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">Registrar Transacción en Cuenta</h3>
+                </div>
+                <button onclick="cerrarModalTransaccion()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Tabs: Ingreso Manual vs Importar Factura JSON -->
+            <div class="flex border-b border-slate-200">
+                <button onclick="cambiarModoModalTransaccion('manual')" id="tabModalManual" class="py-2.5 px-4 font-bold border-b-2 border-brand-600 text-brand-700 text-xs sm:text-sm flex items-center space-x-1.5 transition">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>1. Ingreso Manual</span>
+                </button>
+                <button onclick="cambiarModoModalTransaccion('json')" id="tabModalJson" class="py-2.5 px-4 font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 text-xs sm:text-sm flex items-center space-x-1.5 transition">
+                    <i class="fa-solid fa-file-code"></i>
+                    <span>2. Importar Factura / JSON</span>
+                </button>
+            </div>
+
+            <!-- Contenido Scrollable -->
+            <div class="overflow-y-auto pr-1 space-y-4 flex-grow">
+                <!-- MODO 1: INGRESO MANUAL -->
+                <form id="formTransaccionManual" onsubmit="guardarTransaccionManualSubmit(event)" class="space-y-4">
+                    <!-- Tipo de Movimiento -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de Movimiento:</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="border border-slate-200 rounded-xl p-2.5 flex items-center space-x-2 cursor-pointer hover:bg-emerald-50 transition has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50">
+                                <input type="radio" name="txManualTipo" value="ingreso" class="text-emerald-600" onchange="actualizarFormularioSegunTipo()">
+                                <div>
+                                    <div class="text-xs font-bold text-emerald-800">(+) Ingreso</div>
+                                    <div class="text-[10px] text-slate-500">Venta / Flete</div>
+                                </div>
+                            </label>
+
+                            <label class="border border-slate-200 rounded-xl p-2.5 flex items-center space-x-2 cursor-pointer hover:bg-rose-50 transition has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50">
+                                <input type="radio" name="txManualTipo" value="egreso" class="text-rose-600" checked onchange="actualizarFormularioSegunTipo()">
+                                <div>
+                                    <div class="text-xs font-bold text-rose-800">(-) Compra</div>
+                                    <div class="text-[10px] text-slate-500">Material / Gasolina</div>
+                                </div>
+                            </label>
+
+                            <label class="border border-slate-200 rounded-xl p-2.5 flex items-center space-x-2 cursor-pointer hover:bg-amber-50 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+                                <input type="radio" name="txManualTipo" value="retiro" class="text-amber-600" onchange="actualizarFormularioSegunTipo()">
+                                <div>
+                                    <div class="text-xs font-bold text-amber-800">(-) Retiro</div>
+                                    <div class="text-[10px] text-slate-500">Fondos / Efectivo</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Campos principales en Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Fecha:</label>
+                            <input type="date" id="txManualFecha" class="w-full border border-slate-300 rounded-lg p-2 text-xs font-medium bg-white" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Categoría:</label>
+                            <select id="txManualCategoria" class="w-full border border-slate-300 rounded-lg p-2 text-xs font-medium bg-white">
+                                <!-- Opciones inyectadas dinámicamente -->
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1" id="txManualDetalleLabel">Detalle / Proveedor / Concepto:</label>
+                            <input type="text" id="txManualDetalle" placeholder="Ej. Cantera San Jerónimo / Gasolinera Texaco / Venta viaje de arena..." class="w-full border border-slate-300 rounded-lg p-2 text-xs font-medium bg-white" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">N° de Documento / Factura / CCF:</label>
+                            <input type="text" id="txManualDocumento" placeholder="Ej. Factura 2049, DTE-01-..." class="w-full border border-slate-300 rounded-lg p-2 text-xs font-mono bg-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Monto ($):</label>
+                            <input type="number" step="0.01" min="0.01" id="txManualMonto" placeholder="0.00" class="w-full border border-slate-300 rounded-lg p-2 text-sm font-black text-slate-900 bg-white" required>
+                        </div>
+
+                        <!-- Campo Persona (Obligatorio en Retiros) -->
+                        <div class="sm:col-span-2" id="wrapTxManualPersona">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Persona Responsable / Que Retira:</label>
+                            <input type="text" id="txManualPersona" placeholder="Nombre completo de la persona" class="w-full border border-slate-300 rounded-lg p-2 text-xs font-medium bg-white">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Notas / Observaciones (Opcional):</label>
+                            <input type="text" id="txManualNotas" placeholder="Detalles adicionales del movimiento..." class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end space-x-2 border-t">
+                        <button type="button" onclick="cerrarModalTransaccion()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">Cancelar</button>
+                        <button type="submit" id="btnGuardarTxManual" class="bg-brand-700 hover:bg-brand-800 text-white px-5 py-2 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Guardar Transacción</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- MODO 2: IMPORTAR FACTURA O COMPROBANTE JSON -->
+                <div id="modalTransaccionJsonContent" class="hidden space-y-4">
+                    <div class="bg-purple-50 border border-purple-200 p-3.5 rounded-xl text-xs text-purple-900 space-y-1">
+                        <div class="font-bold flex items-center text-sm text-purple-950">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-2 text-purple-600"></i> Importador Inteligente de Facturas y Comprobantes JSON
+                        </div>
+                        <p class="text-[11px] text-purple-800 leading-relaxed">
+                            Carga o pega una Factura Electrónica (DTE), recibo de combustible, compra o retiro. Selecciona si deseas registrarlo como un <strong>Depósito (Ingreso)</strong> o como un <strong>Retiro (Gasto)</strong> para actualizar automáticamente el saldo de la cuenta.
+                        </p>
+                    </div>
+
+                    <!-- SELECTOR PROMINENTE DE TIPO: DEPÓSITO (INGRESO) VS RETIRO (GASTO) -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-800">
+                            ¿Cómo deseas ingresar esta transacción a la cuenta?:
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label id="lblJsonTipoIngreso" class="border-2 border-emerald-500 bg-emerald-50/90 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-emerald-100/70 transition shadow-sm">
+                                <input type="radio" name="txJsonTipoMovimiento" value="ingreso" class="mt-1 text-emerald-600 focus:ring-emerald-500" onchange="cambiarTipoMovimientoJson('ingreso')" checked>
+                                <div>
+                                    <div class="text-xs font-black text-emerald-900 flex items-center">
+                                        <i class="fa-solid fa-circle-arrow-down text-emerald-600 mr-1.5 text-sm"></i> (+) DEPÓSITO (INGRESO)
+                                    </div>
+                                    <div class="text-[11px] text-emerald-800 font-medium mt-0.5">
+                                        <strong>Suma dinero al saldo.</strong> Factura de venta, pago de flete o abono.
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label id="lblJsonTipoGasto" class="border-2 border-slate-200 bg-white rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-rose-50/70 transition shadow-sm">
+                                <input type="radio" name="txJsonTipoMovimiento" value="egreso" class="mt-1 text-rose-600 focus:ring-rose-500" onchange="cambiarTipoMovimientoJson('egreso')">
+                                <div>
+                                    <div class="text-xs font-black text-rose-900 flex items-center">
+                                        <i class="fa-solid fa-circle-arrow-up text-rose-600 mr-1.5 text-sm"></i> (-) RETIRO (GASTO / COMPRA)
+                                    </div>
+                                    <div class="text-[11px] text-rose-800 font-medium mt-0.5">
+                                        <strong>Resta dinero del saldo.</strong> Compra de material, combustible, repuestos o retiro de fondos.
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Input para Subir Archivo JSON -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Seleccionar archivo .json:</label>
+                        <input type="file" id="txJsonFileInput" accept=".json,application/json" onchange="procesarArchivoJson(event)" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-100 file:text-purple-800 hover:file:bg-purple-200 cursor-pointer border border-slate-200 rounded-xl p-1 bg-white">
+                    </div>
+
+                    <!-- Textarea para Pegar JSON Directo -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">O pegar texto JSON aquí:</label>
+                        <textarea id="txJsonTextArea" rows="3" placeholder="Pega aquí el contenido JSON de la factura o comprobante..." oninput="procesarTextoJson()" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs font-mono bg-white focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                    </div>
+
+                    <!-- Tarjeta de Previsualización de Datos Detectados -->
+                    <div id="txJsonPreviewCard" class="hidden border border-emerald-300 bg-emerald-50/70 p-4 rounded-xl space-y-3">
+                        <div class="flex justify-between items-center border-b border-emerald-200 pb-2">
+                            <span id="txJsonTipoDetectadoBadge" class="px-2.5 py-1 rounded text-xs font-black uppercase bg-emerald-200 text-emerald-900">
+                                Factura DTE Detectada
+                            </span>
+                            <div class="text-right">
+                                <span class="text-[10px] text-slate-500 uppercase block font-semibold">Monto Detectado</span>
+                                <span class="text-lg font-black text-slate-900" id="txJsonMontoDetectado">$ 0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">Proveedor / Emisor / Cliente:</span>
+                                <span class="font-bold text-slate-900" id="txJsonProveedorDetectado">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">N° Documento / Factura:</span>
+                                <span class="font-bold text-slate-900 font-mono" id="txJsonDocDetectado">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">Fecha Emisión:</span>
+                                <span class="font-bold text-slate-900" id="txJsonFechaDetectada">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">Persona Responsable:</span>
+                                <span class="font-bold text-slate-900" id="txJsonPersonaDetectada">-</span>
+                            </div>
+                            <div class="col-span-2">
+                                <span class="text-[10px] text-slate-500 block">Concepto / Ítems Detectados:</span>
+                                <span class="font-medium text-slate-800" id="txJsonItemsDetectados">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Configuración de Registro en Cuenta -->
+                        <div class="pt-3 border-t border-emerald-200 space-y-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Registrar exactamente como:</label>
+                                    <select id="txJsonForzarTipo" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white" onchange="alCambiarSelectForzarTipoJson()">
+                                        <option value="ingreso">(+) DEPÓSITO / INGRESO (Suma al saldo)</option>
+                                        <option value="egreso">(-) RETIRO / COMPRA / GASTO (Resta del saldo)</option>
+                                        <option value="retiro">(-) RETIRO DE FONDOS / EFECTIVO (Resta del saldo)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Categoría en la cuenta:</label>
+                                    <select id="txJsonCategoria" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium bg-white">
+                                        <!-- Opciones inyectadas dinámicamente -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="wrapTxJsonPersonaManual" class="hidden">
+                                <label class="block text-[11px] font-bold text-amber-900 mb-1">Persona que retira el dinero (Obligatorio en Retiro de Efectivo):</label>
+                                <input type="text" id="txJsonPersonaManual" placeholder="Nombre completo de quien retira..." class="w-full border border-amber-300 rounded-lg p-2 text-xs font-medium bg-white">
+                            </div>
+
+                            <div class="pt-2 flex justify-end">
+                                <button onclick="confirmarIngresoJson()" id="btnConfirmarIngresoJson" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-2">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span id="btnConfirmarIngresoJsonTexto">Confirmar e Ingresar como DEPÓSITO (+)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 6: COMPROBANTE DE TRANSACCIÓN (VOUCHER TICKET) ================= -->
+    <div id="comprobanteCuentaModal" class="fixed inset-0 bg-slate-900 bg-opacity-75 z-50 flex items-center justify-center p-3 sm:p-4 hidden overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
+            <!-- Barra superior sin imprimir -->
+            <div class="flex justify-between items-center border-b pb-2 no-imprimir">
+                <span class="text-xs font-bold text-slate-500 flex items-center">
+                    <i class="fa-solid fa-receipt text-brand-600 mr-1.5"></i> Vista de Comprobante Oficial
+                </span>
+                <button onclick="cerrarComprobanteModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- VOUCHER TICKET FÍSICO / IMPRIMIBLE -->
+            <div id="comprobanteTicketContainer" class="bg-white p-5 border-2 border-dashed border-slate-300 rounded-xl space-y-4 font-sans text-slate-800">
+                <!-- Encabezado Empresa -->
+                <div class="text-center space-y-0.5 border-b border-slate-200 pb-3">
+                    <div class="font-black text-sm uppercase tracking-wider text-slate-900">FERRETERIA FERROGAR, S.A DE C.V</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase" id="ticketNombreCuenta">CUENTA DE PÉTREOS</div>
+                    <div class="text-[10px] text-slate-400">Comprobante de Movimiento en Cuenta Operativa</div>
+                </div>
+
+                <!-- Folio y Tipo -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Folio de Operación</span>
+                        <span class="font-mono font-black text-sm text-slate-900" id="ticketFolio">PET-2026-0001</span>
+                    </div>
+                    <div id="ticketTipoBadge" class="px-2.5 py-1 rounded-full text-xs font-black uppercase bg-emerald-100 text-emerald-800">
+                        DEPÓSITO / INGRESO
+                    </div>
+                </div>
+
+                <!-- Detalle de la Operación -->
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 font-medium">Fecha de Operación:</span>
+                        <span class="font-bold text-slate-800" id="ticketFecha">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 font-medium">Categoría:</span>
+                        <span class="font-semibold text-slate-800" id="ticketCategoria">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 font-medium">Concepto / Detalle:</span>
+                        <span class="font-bold text-slate-800 text-right max-w-[200px]" id="ticketDetalle">-</span>
+                    </div>
+                    <div class="flex justify-between" id="rowTicketDoc">
+                        <span class="text-slate-500 font-medium">N° Documento / Factura:</span>
+                        <span class="font-mono font-bold text-slate-800" id="ticketDocumento">-</span>
+                    </div>
+                    <div class="flex justify-between" id="rowTicketPersona">
+                        <span class="text-slate-500 font-medium">Persona Responsable:</span>
+                        <span class="font-bold text-slate-800" id="ticketPersona">-</span>
+                    </div>
+                    <div class="flex justify-between" id="rowTicketNotas">
+                        <span class="text-slate-500 font-medium">Observaciones:</span>
+                        <span class="font-medium text-slate-700" id="ticketNotas">-</span>
+                    </div>
+                </div>
+
+                <!-- Bloque Destacado de Monto -->
+                <div class="p-3 bg-slate-900 rounded-xl text-white text-center space-y-1">
+                    <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Monto de la Transacción</span>
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-400" id="ticketMonto">$ 0.00</div>
+                    <div class="text-[11px] text-slate-300 pt-1 border-t border-slate-800 flex justify-between px-2">
+                        <span>Saldo Resultante en Cuenta:</span>
+                        <span class="font-bold text-white" id="ticketSaldoResultante">$ 0.00</span>
+                    </div>
+                </div>
+
+                <!-- Firmas -->
+                <div class="pt-6 grid grid-cols-2 gap-4 text-center text-[10px] text-slate-400">
+                    <div class="border-t border-slate-300 pt-1">
+                        <span class="block font-semibold text-slate-600">Entregado / Autorizado</span>
+                        <span>Firma o Sello</span>
+                    </div>
+                    <div class="border-t border-slate-300 pt-1">
+                        <span class="block font-semibold text-slate-600">Recibido / Responsable</span>
+                        <span>Firma o Sello</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de Acción (no-imprimir) -->
+            <div class="flex justify-end space-x-2 pt-2 border-t no-imprimir">
+                <button onclick="imprimirComprobanteTicket()" class="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Imprimir Comprobante</span>
+                </button>
+                <button onclick="descargarComprobanteTicketPDF()" class="bg-rose-700 hover:bg-rose-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow flex items-center space-x-1.5">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Descargar PDF</span>
+                </button>
+                <button onclick="cerrarComprobanteModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ================= JAVASCRIPT DEL SISTEMA ================= -->
     <script>
         // =========================================================
@@ -1915,6 +2710,10 @@
 
                 const btnRep = document.getElementById('btnReporteMensualTab');
                 if (btnRep) btnRep.classList.remove('hidden');
+                const btnPet = document.getElementById('btnPetreosTab');
+                if (btnPet) btnPet.classList.remove('hidden');
+                const btnTra = document.getElementById('btnTransportesTab');
+                if (btnTra) btnTra.classList.remove('hidden');
 
                 document.getElementById('sucursalBloqueadaAviso').classList.add('hidden');
 
@@ -1925,8 +2724,17 @@
 
                 const btnRep = document.getElementById('btnReporteMensualTab');
                 if (btnRep) btnRep.classList.add('hidden');
+                const btnPet = document.getElementById('btnPetreosTab');
+                if (btnPet) btnPet.classList.add('hidden');
+                const btnTra = document.getElementById('btnTransportesTab');
+                if (btnTra) btnTra.classList.add('hidden');
+
                 const repTab = document.getElementById('reporteMensualTab');
-                if (repTab && !repTab.classList.contains('hidden')) {
+                const petTab = document.getElementById('petreosTab');
+                const traTab = document.getElementById('transportesTab');
+                if ((repTab && !repTab.classList.contains('hidden')) || 
+                    (petTab && !petTab.classList.contains('hidden')) || 
+                    (traTab && !traTab.classList.contains('hidden'))) {
                     switchTab('kpiTab');
                 }
 
@@ -2002,13 +2810,40 @@
             const repEgresoDiaInp = document.getElementById('repEgresoDia');
             if (repEgresoDiaInp) repEgresoDiaInp.value = today;
 
+            // Inicialización de Cuentas: Pétreos y Transportes
+            const petDiaInp = document.getElementById('petreosFechaDia');
+            if (petDiaInp) petDiaInp.value = today;
+            const traDiaInp = document.getElementById('transportesFechaDia');
+            if (traDiaInp) traDiaInp.value = today;
+            const petMesInp = document.getElementById('petreosFechaMes');
+            if (petMesInp) petMesInp.value = today.substring(0, 7);
+            const traMesInp = document.getElementById('transportesFechaMes');
+            if (traMesInp) traMesInp.value = today.substring(0, 7);
+            const txFechaInp = document.getElementById('txManualFecha');
+            if (txFechaInp) txFechaInp.value = today;
+
             const anioSelect = document.getElementById('filtroVentasAnio');
+            const petAnioSelect = document.getElementById('petreosFechaAnio');
+            const traAnioSelect = document.getElementById('transportesFechaAnio');
             const currentYear = new Date().getFullYear();
             for (let y = currentYear; y >= currentYear - 5; y--) {
                 const opt = document.createElement('option');
                 opt.value = y;
                 opt.textContent = y;
-                anioSelect.appendChild(opt);
+                if (anioSelect) anioSelect.appendChild(opt);
+
+                if (petAnioSelect) {
+                    const optPet = document.createElement('option');
+                    optPet.value = y;
+                    optPet.textContent = y;
+                    petAnioSelect.appendChild(optPet);
+                }
+                if (traAnioSelect) {
+                    const optTra = document.createElement('option');
+                    optTra.value = y;
+                    optTra.textContent = y;
+                    traAnioSelect.appendChild(optTra);
+                }
             }
 
             const defaultScriptUrl = "https://script.google.com/macros/s/AKfycby83BuEP-_H07Id5NTEtXRzgxawdbFKL7IP70GM0gWEriSkTf5lLvvEGG6FSkBRn3AvLg/exec";
@@ -2041,11 +2876,11 @@
 
         // Cambio de pestañas
         function switchTab(tabId) {
-            ['kpiTab', 'calendarioTab', 'ventasTab', 'inputTab', 'searchTab', 'editTab', 'reporteMensualTab'].forEach(id => {
+            ['kpiTab', 'calendarioTab', 'ventasTab', 'inputTab', 'searchTab', 'editTab', 'reporteMensualTab', 'petreosTab', 'transportesTab'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
             });
-            ['btnKpiTab', 'btnCalendarioTab', 'btnVentasTab', 'btnInputTab', 'btnSearchTab', 'btnEditTab', 'btnReporteMensualTab'].forEach(id => {
+            ['btnKpiTab', 'btnCalendarioTab', 'btnVentasTab', 'btnInputTab', 'btnSearchTab', 'btnEditTab', 'btnReporteMensualTab', 'btnPetreosTab', 'btnTransportesTab'].forEach(id => {
                 const btn = document.getElementById(id);
                 if (btn) {
                     btn.classList.remove('border-brand-600', 'text-brand-700', 'font-bold');
@@ -2063,7 +2898,9 @@
                 'inputTab': 'btnInputTab',
                 'searchTab': 'btnSearchTab',
                 'editTab': 'btnEditTab',
-                'reporteMensualTab': 'btnReporteMensualTab'
+                'reporteMensualTab': 'btnReporteMensualTab',
+                'petreosTab': 'btnPetreosTab',
+                'transportesTab': 'btnTransportesTab'
             };
             const activeBtn = document.getElementById(activeBtnMap[tabId]);
             if (activeBtn) {
@@ -2090,6 +2927,22 @@
                 } else {
                     cargarReporteMensual(false);
                 }
+            }
+            if (tabId === 'petreosTab') {
+                if (!usuarioActual || usuarioActual.rol !== 'admin') {
+                    mostrarToast('Acceso restringido: Esta sección es exclusiva para Administradores.', 'error');
+                    switchTab('kpiTab');
+                    return;
+                }
+                cargarCuentaBancaria('PETREOS', false);
+            }
+            if (tabId === 'transportesTab') {
+                if (!usuarioActual || usuarioActual.rol !== 'admin') {
+                    mostrarToast('Acceso restringido: Esta sección es exclusiva para Administradores.', 'error');
+                    switchTab('kpiTab');
+                    return;
+                }
+                cargarCuentaBancaria('TRANSPORTES', false);
             }
         }
 
@@ -4623,6 +5476,1161 @@
                 return;
             }
             window.print();
+        }
+
+        // =========================================================
+        // 13. MÓDULOS BANCARIOS / LIBRO MAYOR: PÉTREOS & TRANSPORTES
+        // Acceso exclusivo Administrador (Ferrogar)
+        // Cuentas operativas tipo bancario con ingresos, egresos, retiros,
+        // importador de facturas/DTE JSON y comprobantes imprimibles.
+        // =========================================================
+
+        let cuentaActivaModal = 'PETREOS';
+        let comprobanteActual = null;
+        let txJsonDetectado = null;
+        let cuentaPetreosActualData = null;
+        let cuentaTransportesActualData = null;
+
+        const CATEGORIAS_CUENTAS = {
+            'PETREOS': {
+                'ingreso': [
+                    'Venta Grava 3/4',
+                    'Venta Grava 1/2',
+                    'Venta Arena de Río',
+                    'Venta Arena Triturada',
+                    'Venta Piedra Cantera',
+                    'Venta Material Selecto',
+                    'Venta Balastre',
+                    'Venta Mixto / Ripio',
+                    'Otros Ingresos Pétreos'
+                ],
+                'egreso': [
+                    'Compra Material en Cantera',
+                    'Extracción y Maquinaria',
+                    'Combustible Retroexcavadora / Cargador',
+                    'Mantenimiento Quebradora / Cribas',
+                    'Peaje / Permiso Transporte Material',
+                    'Salario / Jornales Cantera',
+                    'Herramientas y Repuestos',
+                    'Otros Gastos Pétreos'
+                ],
+                'retiro': [
+                    'Retiro Utilidades Pétreos',
+                    'Retiro Efectivo Administrador',
+                    'Caja Chica Operaciones Cantera',
+                    'Anticipo / Liquidación Fondos',
+                    'Otros Retiros'
+                ]
+            },
+            'TRANSPORTES': {
+                'ingreso': [
+                    'Servicio de Flete / Viaje',
+                    'Acarreo Pétreos y Agregados',
+                    'Transporte Cemento y Varilla',
+                    'Servicio Transporte Foráneo',
+                    'Alquiler Camión Volteo por Día',
+                    'Alquiler Camión Plataforma',
+                    'Otros Ingresos Transporte'
+                ],
+                'egreso': [
+                    'Combustible Gasolina Super/Regular',
+                    'Combustible Diésel Camiones',
+                    'Aceite y Lubricantes',
+                    'Llantas y Neumáticos',
+                    'Mantenimiento Mecánico y Frenos',
+                    'Peajes y Básculas de Carga',
+                    'Viáticos de Motoristas / Ruta',
+                    'Lavado y Engrase',
+                    'Otros Gastos Transporte'
+                ],
+                'retiro': [
+                    'Retiro Utilidades Transporte',
+                    'Retiro Efectivo Administrador',
+                    'Pago Salario Motoristas',
+                    'Caja Chica Flota y Mantenimiento',
+                    'Otros Retiros'
+                ]
+            }
+        };
+
+        function obtenerCategoriasPorCuenta(cuenta, tipo) {
+            const c = (cuenta || 'PETREOS').toUpperCase();
+            const t = (tipo || 'egreso').toLowerCase();
+            if (CATEGORIAS_CUENTAS[c] && CATEGORIAS_CUENTAS[c][t]) {
+                return CATEGORIAS_CUENTAS[c][t];
+            }
+            return ['General / Operaciones'];
+        }
+
+        // Abre el modal para registrar transacción
+        function abrirModalTransaccion(cuenta, modo = 'manual') {
+            cuentaActivaModal = (cuenta || 'PETREOS').toUpperCase();
+            const badge = document.getElementById('modalCuentaBadge');
+            if (badge) {
+                if (cuentaActivaModal === 'PETREOS') {
+                    badge.textContent = 'CUENTA PÉTREOS';
+                    badge.className = 'px-2.5 py-0.5 rounded text-xs font-black uppercase bg-amber-100 text-amber-800 border border-amber-300';
+                } else {
+                    badge.textContent = 'CUENTA TRANSPORTES';
+                    badge.className = 'px-2.5 py-0.5 rounded text-xs font-black uppercase bg-blue-100 text-blue-800 border border-blue-300';
+                }
+            }
+
+            const fechaInput = document.getElementById('txManualFecha');
+            if (fechaInput && !fechaInput.value) {
+                fechaInput.value = obtenerFechaLocal();
+            }
+
+            actualizarFormularioSegunTipo();
+            cambiarModoModalTransaccion(modo);
+
+            // Limpiar inputs JSON y restablecer a Depósito por defecto
+            const fileInp = document.getElementById('txJsonFileInput');
+            if (fileInp) fileInp.value = '';
+            const txtArea = document.getElementById('txJsonTextArea');
+            if (txtArea) txtArea.value = '';
+            const personaManual = document.getElementById('txJsonPersonaManual');
+            if (personaManual) personaManual.value = '';
+            const previewCard = document.getElementById('txJsonPreviewCard');
+            if (previewCard) previewCard.classList.add('hidden');
+            txJsonDetectado = null;
+
+            cambiarTipoMovimientoJson('ingreso');
+
+            document.getElementById('transaccionCuentaModal').classList.remove('hidden');
+        }
+
+        function abrirModalTransaccionConTipo(cuenta, tipo) {
+            abrirModalTransaccion(cuenta, 'manual');
+            const radios = document.querySelectorAll('input[name="txManualTipo"]');
+            radios.forEach(r => {
+                if (r.value === tipo) r.checked = true;
+            });
+            actualizarFormularioSegunTipo();
+
+            // Sincronizar también la pestaña JSON con el tipo de operación elegido
+            const tipoJson = (tipo === 'ingreso') ? 'ingreso' : 'egreso';
+            cambiarTipoMovimientoJson(tipoJson);
+        }
+
+        function cerrarModalTransaccion() {
+            document.getElementById('transaccionCuentaModal').classList.add('hidden');
+            document.getElementById('formTransaccionManual').reset();
+            const fechaInput = document.getElementById('txManualFecha');
+            if (fechaInput) fechaInput.value = obtenerFechaLocal();
+            const previewCard = document.getElementById('txJsonPreviewCard');
+            if (previewCard) previewCard.classList.add('hidden');
+            const fileInp = document.getElementById('txJsonFileInput');
+            if (fileInp) fileInp.value = '';
+            const txtArea = document.getElementById('txJsonTextArea');
+            if (txtArea) txtArea.value = '';
+            const personaManual = document.getElementById('txJsonPersonaManual');
+            if (personaManual) personaManual.value = '';
+            txJsonDetectado = null;
+        }
+
+        function cambiarModoModalTransaccion(modo) {
+            const tabManual = document.getElementById('tabModalManual');
+            const tabJson = document.getElementById('tabModalJson');
+            const formManual = document.getElementById('formTransaccionManual');
+            const contentJson = document.getElementById('modalTransaccionJsonContent');
+
+            if (modo === 'manual') {
+                tabManual.classList.add('border-brand-600', 'text-brand-700', 'font-bold');
+                tabManual.classList.remove('border-transparent', 'text-slate-500');
+                tabJson.classList.remove('border-brand-600', 'text-brand-700', 'font-bold');
+                tabJson.classList.add('border-transparent', 'text-slate-500');
+
+                formManual.classList.remove('hidden');
+                contentJson.classList.add('hidden');
+            } else {
+                tabJson.classList.add('border-brand-600', 'text-brand-700', 'font-bold');
+                tabJson.classList.remove('border-transparent', 'text-slate-500');
+                tabManual.classList.remove('border-brand-600', 'text-brand-700', 'font-bold');
+                tabManual.classList.add('border-transparent', 'text-slate-500');
+
+                formManual.classList.add('hidden');
+                contentJson.classList.remove('hidden');
+            }
+        }
+
+        function actualizarFormularioSegunTipo() {
+            const checkedRadio = document.querySelector('input[name="txManualTipo"]:checked');
+            const tipo = checkedRadio ? checkedRadio.value : 'egreso';
+            const catSelect = document.getElementById('txManualCategoria');
+            const detalleLabel = document.getElementById('txManualDetalleLabel');
+            const wrapPersona = document.getElementById('wrapTxManualPersona');
+            const inputPersona = document.getElementById('txManualPersona');
+            const inputDetalle = document.getElementById('txManualDetalle');
+
+            const categorias = obtenerCategoriasPorCuenta(cuentaActivaModal, tipo);
+            if (catSelect) {
+                catSelect.innerHTML = '';
+                categorias.forEach(cat => {
+                    const opt = document.createElement('option');
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    catSelect.appendChild(opt);
+                });
+            }
+
+            if (tipo === 'ingreso') {
+                if (detalleLabel) detalleLabel.textContent = (cuentaActivaModal === 'PETREOS') ? 'Cliente / Venta Realizada:' : 'Cliente / Servicio de Flete:';
+                if (inputDetalle) inputDetalle.placeholder = (cuentaActivaModal === 'PETREOS') ? 'Ej. Venta 5 viajes Grava - Constructora XYZ' : 'Ej. Flete de cemento San Salvador - San Miguel';
+                if (wrapPersona) wrapPersona.classList.remove('hidden');
+                if (inputPersona) {
+                    inputPersona.required = false;
+                    inputPersona.placeholder = 'Nombre del cliente o encargado que recibe';
+                }
+            } else if (tipo === 'egreso') {
+                if (detalleLabel) detalleLabel.textContent = (cuentaActivaModal === 'PETREOS') ? 'Proveedor / Detalle de Compra:' : 'Gasolinera / Taller / Proveedor:';
+                if (inputDetalle) inputDetalle.placeholder = (cuentaActivaModal === 'PETREOS') ? 'Ej. Cantera San Jerónimo / Repuestos retroexcavadora' : 'Ej. Texaco Equipo 4 / Compra Diésel / Llantas';
+                if (wrapPersona) wrapPersona.classList.remove('hidden');
+                if (inputPersona) {
+                    inputPersona.required = false;
+                    inputPersona.placeholder = 'Motorista / Encargado de la compra';
+                }
+            } else if (tipo === 'retiro') {
+                if (detalleLabel) detalleLabel.textContent = 'Motivo / Concepto del Retiro:';
+                if (inputDetalle) inputDetalle.placeholder = 'Ej. Retiro de utilidades / Caja chica / Pago urgente';
+                if (wrapPersona) wrapPersona.classList.remove('hidden');
+                if (inputPersona) {
+                    inputPersona.required = true;
+                    inputPersona.placeholder = 'Persona que retira el dinero (Obligatorio)';
+                }
+            }
+        }
+
+        // =========================================================
+        // ENVÍO DE TRANSACCIÓN MANUAL Y GUARDADO LOCAL/APPS SCRIPT
+        // =========================================================
+        async function guardarTransaccionManualSubmit(event) {
+            event.preventDefault();
+
+            const checkedRadio = document.querySelector('input[name="txManualTipo"]:checked');
+            const tipo = checkedRadio ? checkedRadio.value.toUpperCase() : 'EGRESO';
+            const fecha = document.getElementById('txManualFecha').value;
+            const categoria = document.getElementById('txManualCategoria').value;
+            const detalle = document.getElementById('txManualDetalle').value.trim();
+            const documento = document.getElementById('txManualDocumento').value.trim();
+            const persona = document.getElementById('txManualPersona').value.trim();
+            const montoVal = parseFloat(document.getElementById('txManualMonto').value);
+            const notas = document.getElementById('txManualNotas').value.trim();
+
+            if (!fecha) {
+                mostrarToast('Por favor ingrese la fecha de la transacción.', 'warning');
+                return;
+            }
+            if (!montoVal || montoVal <= 0) {
+                mostrarToast('El monto debe ser mayor a $0.00.', 'warning');
+                return;
+            }
+            if (tipo === 'RETIRO' && !persona) {
+                mostrarToast('Debe ingresar el nombre de la persona que retira.', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('btnGuardarTxManual');
+            const btnOriginalText = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-1.5"></i> Procesando...`;
+            }
+
+            const tx = {
+                fecha: fecha,
+                tipo: tipo,
+                categoria: categoria,
+                detalle: detalle,
+                documento: documento,
+                persona: persona,
+                monto: montoVal,
+                notas: notas
+            };
+
+            await ejecutarGuardadoTransaccion(cuentaActivaModal, tx, btn, btnOriginalText);
+        }
+
+        async function ejecutarGuardadoTransaccion(cuenta, tx, btn = null, btnOriginalText = '') {
+            const scriptUrl = localStorage.getItem('gas_script_url');
+            let nuevaTransaccionFinal = null;
+
+            // 1. Guardar de forma inmediata en LocalStorage (respaldo offline ultra-rápido)
+            try {
+                const storageKey = `cuenta_${cuenta.toLowerCase()}_movimientos`;
+                let localList = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                const prefijo = cuenta === 'PETREOS' ? 'PET' : 'TRA';
+                const year = tx.fecha ? tx.fecha.substring(0, 4) : new Date().getFullYear();
+                const correlativo = String(localList.length + 1).padStart(4, '0');
+                const folioTemporal = `${prefijo}-${year}-${correlativo}`;
+
+                let lastBalance = localList.length > 0 ? (localList[localList.length - 1].saldoResultante || 0) : 0;
+                let ent = (tx.tipo === 'INGRESO' || tx.tipo === 'DEPOSITO') ? tx.monto : 0;
+                let sal = (tx.tipo !== 'INGRESO' && tx.tipo !== 'DEPOSITO') ? tx.monto : 0;
+                let nuevoSaldo = lastBalance + (ent - sal);
+
+                nuevaTransaccionFinal = {
+                    folio: folioTemporal,
+                    fecha: tx.fecha,
+                    tipo: tx.tipo,
+                    categoria: tx.categoria || '',
+                    detalle: tx.detalle || '',
+                    documento: tx.documento || '',
+                    persona: tx.persona || '',
+                    entrada: ent,
+                    salida: sal,
+                    monto: tx.monto,
+                    saldoResultante: nuevoSaldo,
+                    notas: tx.notas || '',
+                    timestamp: new Date().toISOString()
+                };
+
+                localList.push(nuevaTransaccionFinal);
+                localStorage.setItem(storageKey, JSON.stringify(localList));
+            } catch (errLocal) {
+                console.warn('Error al guardar respaldo local:', errLocal);
+            }
+
+            // 2. Sincronizar con Google Apps Script
+            let guardadoEnNube = false;
+            if (scriptUrl) {
+                try {
+                    const response = await fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'guardarTransaccionCuenta',
+                            cuenta: cuenta,
+                            transaccion: tx
+                        })
+                    });
+                    guardadoEnNube = true;
+                } catch (gasErr) {
+                    console.warn('No se pudo conectar inmediatamente con Apps Script:', gasErr);
+                }
+            }
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = btnOriginalText;
+            }
+
+            // Invalidar caché
+            AppCache.clear(`cuenta_${cuenta}`);
+
+            cerrarModalTransaccion();
+            mostrarToast(`Transacción registrada exitosamente en la Cuenta de ${cuenta}.`, 'success');
+
+            // Recargar vista de cuenta
+            cargarCuentaBancaria(cuenta, true);
+
+            // Abrir comprobante oficial
+            if (nuevaTransaccionFinal) {
+                abrirComprobanteModal(nuevaTransaccionFinal.folio, cuenta, nuevaTransaccionFinal);
+            }
+        }
+
+        // =========================================================
+        // PARSER INTELIGENTE DE FACTURAS Y COMPROBANTES JSON
+        // =========================================================
+        function procesarTextoJson() {
+            const raw = document.getElementById('txJsonTextArea').value.trim();
+            if (!raw) {
+                document.getElementById('txJsonPreviewCard').classList.add('hidden');
+                txJsonDetectado = null;
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                analizarObjetoJson(parsed);
+            } catch (e) {
+                document.getElementById('txJsonPreviewCard').classList.add('hidden');
+                txJsonDetectado = null;
+            }
+        }
+
+        function procesarArchivoJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                document.getElementById('txJsonTextArea').value = text;
+                try {
+                    const parsed = JSON.parse(text);
+                    analizarObjetoJson(parsed);
+                } catch (err) {
+                    mostrarToast('El archivo cargado no contiene un formato JSON válido.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // =========================================================
+        // CONTROL Y SELECCIÓN DE TIPO EN IMPORTACIÓN JSON
+        // (DEPÓSITO / INGRESO VS RETIRO / GASTO)
+        // =========================================================
+        function cambiarTipoMovimientoJson(tipo) {
+            const radios = document.querySelectorAll('input[name="txJsonTipoMovimiento"]');
+            radios.forEach(r => {
+                if (r.value === tipo) r.checked = true;
+            });
+
+            const lblIngreso = document.getElementById('lblJsonTipoIngreso');
+            const lblGasto = document.getElementById('lblJsonTipoGasto');
+
+            if (tipo === 'ingreso') {
+                if (lblIngreso) {
+                    lblIngreso.className = 'border-2 border-emerald-500 bg-emerald-50/90 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-emerald-100/70 transition shadow-sm';
+                }
+                if (lblGasto) {
+                    lblGasto.className = 'border-2 border-slate-200 bg-white rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-rose-50/70 transition shadow-sm';
+                }
+            } else {
+                if (lblIngreso) {
+                    lblIngreso.className = 'border-2 border-slate-200 bg-white rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-emerald-50/70 transition shadow-sm';
+                }
+                if (lblGasto) {
+                    lblGasto.className = 'border-2 border-rose-500 bg-rose-50/90 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-rose-100/70 transition shadow-sm';
+                }
+            }
+
+            const selectForzar = document.getElementById('txJsonForzarTipo');
+            if (selectForzar) {
+                selectForzar.value = (tipo === 'ingreso') ? 'ingreso' : 'egreso';
+            }
+
+            actualizarCategoriasYBotonesJson();
+        }
+
+        function alCambiarSelectForzarTipoJson() {
+            const selectForzar = document.getElementById('txJsonForzarTipo');
+            const val = selectForzar ? selectForzar.value : 'ingreso';
+
+            const tipoRadio = (val === 'ingreso') ? 'ingreso' : 'egreso';
+            const radios = document.querySelectorAll('input[name="txJsonTipoMovimiento"]');
+            radios.forEach(r => {
+                if (r.value === tipoRadio) r.checked = true;
+            });
+
+            const lblIngreso = document.getElementById('lblJsonTipoIngreso');
+            const lblGasto = document.getElementById('lblJsonTipoGasto');
+            if (tipoRadio === 'ingreso') {
+                if (lblIngreso) lblIngreso.className = 'border-2 border-emerald-500 bg-emerald-50/90 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-emerald-100/70 transition shadow-sm';
+                if (lblGasto) lblGasto.className = 'border-2 border-slate-200 bg-white rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-rose-50/70 transition shadow-sm';
+            } else {
+                if (lblIngreso) lblIngreso.className = 'border-2 border-slate-200 bg-white rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-emerald-50/70 transition shadow-sm';
+                if (lblGasto) lblGasto.className = 'border-2 border-rose-500 bg-rose-50/90 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-rose-100/70 transition shadow-sm';
+            }
+
+            actualizarCategoriasYBotonesJson();
+        }
+
+        function actualizarCategoriasYBotonesJson() {
+            const selectForzar = document.getElementById('txJsonForzarTipo');
+            const val = selectForzar ? selectForzar.value : 'ingreso';
+            const catSelect = document.getElementById('txJsonCategoria');
+            const btn = document.getElementById('btnConfirmarIngresoJson');
+            const btnTexto = document.getElementById('btnConfirmarIngresoJsonTexto');
+            const wrapPersona = document.getElementById('wrapTxJsonPersonaManual');
+
+            if (catSelect) {
+                catSelect.innerHTML = '';
+                const cats = obtenerCategoriasPorCuenta(cuentaActivaModal, val);
+                cats.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    catSelect.appendChild(opt);
+                });
+            }
+
+            if (wrapPersona) {
+                wrapPersona.classList.toggle('hidden', val !== 'retiro');
+            }
+
+            if (btn && btnTexto) {
+                if (val === 'ingreso') {
+                    btn.className = 'bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-2';
+                    btnTexto.textContent = 'Confirmar e Ingresar como DEPÓSITO (+)';
+                } else if (val === 'retiro') {
+                    btn.className = 'bg-amber-700 hover:bg-amber-800 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-2';
+                    btnTexto.textContent = 'Confirmar e Ingresar como RETIRO (-)';
+                } else {
+                    btn.className = 'bg-rose-700 hover:bg-rose-800 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow flex items-center space-x-2';
+                    btnTexto.textContent = 'Confirmar e Ingresar como GASTO / COMPRA (-)';
+                }
+            }
+        }
+
+        function analizarObjetoJson(obj) {
+            // Revisar qué tipo seleccionó previamente el usuario en las tarjetas (Depósito vs Retiro/Gasto)
+            const radioSeleccionado = document.querySelector('input[name="txJsonTipoMovimiento"]:checked');
+            let tipoUsuario = radioSeleccionado ? radioSeleccionado.value : 'ingreso';
+
+            let badgeTexto = 'Factura / Comprobante Detectado';
+            let proveedor = '';
+            let documento = '';
+            let fecha = obtenerFechaLocal();
+            let persona = '';
+            let itemsTexto = '';
+            let total = 0;
+
+            // 1. DTE Factura Electrónica El Salvador
+            if (obj.identificacion || obj.emisor || obj.resumen) {
+                badgeTexto = 'Factura DTE Electrónica Detectada';
+
+                if (obj.emisor) {
+                    proveedor = obj.emisor.nombreComercial || obj.emisor.nombre || '';
+                }
+                if (obj.identificacion) {
+                    documento = obj.identificacion.numeroControl || obj.identificacion.codigoGeneracion || '';
+                    if (obj.identificacion.fecEmi) {
+                        fecha = obj.identificacion.fecEmi;
+                    }
+                }
+                if (obj.resumen) {
+                    total = parseFloat(obj.resumen.totalPagar || obj.resumen.montoTotalOperacion || obj.resumen.totalCompra || 0);
+                }
+                if (Array.isArray(obj.cuerpoDocumento)) {
+                    const descripciones = obj.cuerpoDocumento.map(it => it.descripcion || '').filter(Boolean);
+                    itemsTexto = descripciones.slice(0, 3).join(', ');
+                    if (descripciones.length > 3) itemsTexto += ` (+${descripciones.length - 3} ítems más)`;
+                }
+            }
+            // 2. Comprobante de Retiro JSON
+            else if (obj.retiro || obj.quienRetira || obj.tipo === 'retiro') {
+                badgeTexto = 'Comprobante de Retiro Detectado';
+                tipoUsuario = 'retiro';
+                persona = obj.persona || obj.quienRetira || obj.responsable || '';
+                total = parseFloat(obj.monto || obj.total || obj.retiro || 0);
+                fecha = obj.fecha || obtenerFechaLocal();
+                proveedor = obj.motivo || obj.concepto || 'Retiro de efectivo';
+                documento = obj.documento || obj.comprobante || '';
+            }
+            // 3. Estructura genérica de compra o ingreso
+            else {
+                proveedor = obj.proveedor || obj.emisor || obj.cliente || obj.detalle || obj.concepto || 'Transacción externa';
+                documento = obj.documento || obj.factura || obj.codigo || '';
+                fecha = obj.fecha || obtenerFechaLocal();
+                persona = obj.persona || obj.responsable || '';
+                total = parseFloat(obj.monto || obj.total || obj.montoTotal || 0);
+                itemsTexto = obj.items || obj.descripcion || '';
+
+                if (obj.tipo && String(obj.tipo).toLowerCase().includes('ingreso')) {
+                    badgeTexto = 'Ingreso / Cobro Detectado';
+                } else if (obj.tipo && String(obj.tipo).toLowerCase().includes('retiro')) {
+                    tipoUsuario = 'retiro';
+                    badgeTexto = 'Retiro de Fondos Detectado';
+                } else {
+                    badgeTexto = 'Archivo JSON Procesado';
+                }
+            }
+
+            txJsonDetectado = {
+                tipoDetectado: tipoUsuario,
+                proveedor: proveedor,
+                documento: documento,
+                fecha: fecha,
+                persona: persona,
+                itemsTexto: itemsTexto,
+                total: total,
+                raw: obj
+            };
+
+            // Mostrar Tarjeta de Previsualización
+            const badgeEl = document.getElementById('txJsonTipoDetectadoBadge');
+            if (badgeEl) badgeEl.textContent = badgeTexto;
+            document.getElementById('txJsonMontoDetectado').textContent = `$${formatMontoTotal(total)}`;
+            document.getElementById('txJsonProveedorDetectado').textContent = proveedor || '(No especificado)';
+            document.getElementById('txJsonDocDetectado').textContent = documento || '(Sin número)';
+            document.getElementById('txJsonFechaDetectada').textContent = fecha;
+            document.getElementById('txJsonPersonaDetectada').textContent = persona || '(No especificado)';
+            document.getElementById('txJsonItemsDetectados').textContent = itemsTexto || proveedor || '-';
+
+            const selectForzar = document.getElementById('txJsonForzarTipo');
+            if (selectForzar) selectForzar.value = tipoUsuario;
+
+            const personaInp = document.getElementById('txJsonPersonaManual');
+            if (personaInp && persona) personaInp.value = persona;
+
+            actualizarCategoriasYBotonesJson();
+
+            document.getElementById('txJsonPreviewCard').classList.remove('hidden');
+        }
+
+        async function confirmarIngresoJson() {
+            if (!txJsonDetectado) {
+                mostrarToast('No se ha detectado información válida en el JSON.', 'error');
+                return;
+            }
+
+            const selectForzar = document.getElementById('txJsonForzarTipo');
+            const tipoFinal = (selectForzar ? selectForzar.value : 'ingreso').toUpperCase();
+            const catSelect = document.getElementById('txJsonCategoria');
+            const categoriaFinal = (catSelect && catSelect.value) ? catSelect.value : (obtenerCategoriasPorCuenta(cuentaActivaModal, tipoFinal.toLowerCase())[0] || 'Importación Factura / JSON');
+
+            let personaFinal = txJsonDetectado.persona || '';
+            const personaManual = document.getElementById('txJsonPersonaManual')?.value.trim();
+            if (personaManual) {
+                personaFinal = personaManual;
+            }
+
+            if (tipoFinal === 'RETIRO' && !personaFinal) {
+                mostrarToast('Por favor ingrese el nombre de la persona que retira el dinero.', 'warning');
+                const wrapPersona = document.getElementById('wrapTxJsonPersonaManual');
+                if (wrapPersona) wrapPersona.classList.remove('hidden');
+                document.getElementById('txJsonPersonaManual')?.focus();
+                return;
+            }
+
+            let detalleFinal = txJsonDetectado.proveedor || '';
+            if (txJsonDetectado.itemsTexto && txJsonDetectado.itemsTexto !== txJsonDetectado.proveedor) {
+                if (detalleFinal) detalleFinal += ` - ${txJsonDetectado.itemsTexto}`;
+                else detalleFinal = txJsonDetectado.itemsTexto;
+            }
+            if (!detalleFinal) {
+                detalleFinal = (tipoFinal === 'INGRESO') ? 'Depósito importado por JSON' : 'Retiro / Gasto importado por JSON';
+            }
+
+            const tx = {
+                fecha: txJsonDetectado.fecha || obtenerFechaLocal(),
+                tipo: tipoFinal,
+                categoria: categoriaFinal,
+                detalle: detalleFinal,
+                documento: txJsonDetectado.documento || '',
+                persona: personaFinal,
+                monto: txJsonDetectado.total,
+                notas: `Importado por JSON como ${tipoFinal === 'INGRESO' ? 'DEPÓSITO' : 'RETIRO/GASTO'}`
+            };
+
+            if (!tx.monto || tx.monto <= 0) {
+                mostrarToast('El monto detectado es $0.00. Verifique el archivo JSON.', 'warning');
+                return;
+            }
+
+            await ejecutarGuardadoTransaccion(cuentaActivaModal, tx);
+        }
+
+        // =========================================================
+        // CARGA DE CUENTA BANCARIA / LIBRO MAYOR (PÉTREOS & TRANSPORTES)
+        // =========================================================
+        async function cargarCuentaBancaria(cuenta, forceRefresh = false) {
+            const prefijo = cuenta.toLowerCase();
+            const tipoPeriodoSelect = document.getElementById(`${prefijo}TipoPeriodo`);
+            const tipoPeriodo = tipoPeriodoSelect ? tipoPeriodoSelect.value : 'mes';
+
+            let fecha = '';
+            let mes = '';
+            let anio = '';
+
+            const diaInp = document.getElementById(`${prefijo}FechaDia`);
+            const mesInp = document.getElementById(`${prefijo}FechaMes`);
+            const anioInp = document.getElementById(`${prefijo}FechaAnio`);
+
+            if (diaInp) fecha = diaInp.value;
+            if (mesInp) mes = mesInp.value;
+            if (anioInp) anio = anioInp.value;
+
+            const cacheKey = `cuenta_${cuenta}_${tipoPeriodo}_${fecha}_${mes}_${anio}`;
+
+            if (!forceRefresh) {
+                const cached = AppCache.get(cacheKey);
+                if (cached) {
+                    renderizarCuentaBancaria(cuenta, cached);
+                    return;
+                }
+            }
+
+            const loading = document.getElementById(`${prefijo}LoadingState`);
+            const empty = document.getElementById(`${prefijo}EmptyState`);
+            const tableBody = document.getElementById(`${prefijo}TableBody`);
+
+            if (loading) loading.classList.remove('hidden');
+            if (empty) empty.classList.add('hidden');
+            if (tableBody) tableBody.innerHTML = '';
+
+            const scriptUrl = localStorage.getItem('gas_script_url');
+
+            try {
+                if (scriptUrl) {
+                    const url = `${scriptUrl}?action=getMovimientosCuenta&cuenta=${encodeURIComponent(cuenta)}&tipoPeriodo=${tipoPeriodo}&fecha=${encodeURIComponent(fecha)}&mes=${encodeURIComponent(mes)}&anio=${encodeURIComponent(anio)}&_t=${Date.now()}`;
+                    const res = await fetch(url, { method: 'GET', mode: 'cors', redirect: 'follow' });
+                    const json = await res.json();
+
+                    if (json && json.success) {
+                        AppCache.set(cacheKey, json);
+                        // Respaldar datos recibidos en LocalStorage
+                        if (Array.isArray(json.data)) {
+                            localStorage.setItem(`cuenta_${cuenta.toLowerCase()}_movimientos`, JSON.stringify(json.data));
+                        }
+                        renderizarCuentaBancaria(cuenta, json);
+                        return;
+                    }
+                }
+                // Si la llamada falló o no hay scriptUrl, usar motor local
+                const fallbackData = obtenerMovimientosCuentaLocal(cuenta, tipoPeriodo, fecha, mes, anio);
+                AppCache.set(cacheKey, fallbackData);
+                renderizarCuentaBancaria(cuenta, fallbackData);
+
+            } catch (err) {
+                console.warn(`Fallback a datos locales para ${cuenta}:`, err);
+                const fallbackData = obtenerMovimientosCuentaLocal(cuenta, tipoPeriodo, fecha, mes, anio);
+                AppCache.set(cacheKey, fallbackData);
+                renderizarCuentaBancaria(cuenta, fallbackData);
+            }
+        }
+
+        function obtenerMovimientosCuentaLocal(cuenta, tipoPeriodo, fechaFiltro, mesFiltro, anioFiltro) {
+            const storageKey = `cuenta_${cuenta.toLowerCase()}_movimientos`;
+            const localList = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+            let runningBalance = 0;
+            let totalIngresos = 0;
+            let totalEgresos = 0;
+            let totalRetiros = 0;
+            let filtrados = [];
+
+            localList.forEach((tx, idx) => {
+                const ent = Number(tx.entrada || 0);
+                const sal = Number(tx.salida || 0);
+                runningBalance += (ent - sal);
+                tx.saldoResultante = runningBalance;
+
+                let coincide = false;
+                if (tipoPeriodo === 'dia') {
+                    coincide = !fechaFiltro || tx.fecha === fechaFiltro;
+                } else if (tipoPeriodo === 'mes') {
+                    coincide = !mesFiltro || (tx.fecha && tx.fecha.indexOf(mesFiltro) === 0);
+                } else if (tipoPeriodo === 'anio') {
+                    coincide = !anioFiltro || (tx.fecha && tx.fecha.indexOf(anioFiltro) === 0);
+                } else {
+                    coincide = true;
+                }
+
+                if (coincide) {
+                    filtrados.push(tx);
+                    const tip = String(tx.tipo || '').toUpperCase();
+                    if (tip === 'INGRESO' || tip === 'DEPOSITO') {
+                        totalIngresos += ent;
+                    } else if (tip === 'RETIRO') {
+                        totalRetiros += sal;
+                    } else {
+                        totalEgresos += sal;
+                    }
+                }
+            });
+
+            return {
+                success: true,
+                cuenta: cuenta,
+                tipoPeriodo: tipoPeriodo,
+                saldoTotal: runningBalance,
+                estadisticas: {
+                    totalIngresos: totalIngresos,
+                    totalEgresos: totalEgresos,
+                    totalRetiros: totalRetiros,
+                    flujoNeto: totalIngresos - (totalEgresos + totalRetiros),
+                    cantidadTransacciones: filtrados.length
+                },
+                data: filtrados
+            };
+        }
+
+        function renderizarCuentaBancaria(cuenta, result) {
+            const prefijo = cuenta.toLowerCase();
+            if (cuenta === 'PETREOS') cuentaPetreosActualData = result;
+            else cuentaTransportesActualData = result;
+
+            const loading = document.getElementById(`${prefijo}LoadingState`);
+            const empty = document.getElementById(`${prefijo}EmptyState`);
+            const tableBody = document.getElementById(`${prefijo}TableBody`);
+
+            if (loading) loading.classList.add('hidden');
+
+            const stats = result.estadisticas || { totalIngresos: 0, totalEgresos: 0, totalRetiros: 0, flujoNeto: 0 };
+            const saldo = Number(result.saldoTotal) || 0;
+
+            // Actualizar Tarjeta Principal Bancaria
+            const saldoEl = document.getElementById(`${prefijo}SaldoTotal`);
+            if (saldoEl) {
+                saldoEl.textContent = `$${formatMontoTotal(saldo)}`;
+                if (saldo >= 0) {
+                    saldoEl.className = 'text-3xl md:text-5xl font-black tracking-tight text-white mt-1';
+                } else {
+                    saldoEl.className = 'text-3xl md:text-5xl font-black tracking-tight text-rose-300 mt-1';
+                }
+            }
+
+            const entradasEl = document.getElementById(`${prefijo}TotalEntradas`);
+            if (entradasEl) entradasEl.textContent = `$${formatMontoTotal(stats.totalIngresos || 0)}`;
+
+            const salidasEl = document.getElementById(`${prefijo}TotalSalidas`);
+            if (salidasEl) salidasEl.textContent = `$${formatMontoTotal((stats.totalEgresos || 0) + (stats.totalRetiros || 0))}`;
+
+            // Actualizar 4 Mini-KPIs del Período
+            const kpiIng = document.getElementById(`${prefijo}KpiIngresos`);
+            if (kpiIng) kpiIng.textContent = `$${formatMontoTotal(stats.totalIngresos || 0)}`;
+
+            const kpiEgr = document.getElementById(`${prefijo}KpiEgresos`);
+            if (kpiEgr) kpiEgr.textContent = `$${formatMontoTotal(stats.totalEgresos || 0)}`;
+
+            const kpiRet = document.getElementById(`${prefijo}KpiRetiros`);
+            if (kpiRet) kpiRet.textContent = `$${formatMontoTotal(stats.totalRetiros || 0)}`;
+
+            const kpiNet = document.getElementById(`${prefijo}KpiNeto`);
+            if (kpiNet) {
+                kpiNet.textContent = `$${formatMontoTotal(stats.flujoNeto || 0)}`;
+                kpiNet.className = `text-base md:text-xl font-extrabold mt-1 ${(stats.flujoNeto || 0) >= 0 ? 'text-blue-900' : 'text-rose-600'}`;
+            }
+
+            // Actualizar Etiqueta del Período
+            const periodoLabel = document.getElementById(`${prefijo}PeriodoLabel`);
+            if (periodoLabel) {
+                const tipoPeriodoSelect = document.getElementById(`${prefijo}TipoPeriodo`);
+                const tipo = tipoPeriodoSelect ? tipoPeriodoSelect.value : 'mes';
+                if (tipo === 'dia') {
+                    const diaVal = document.getElementById(`${prefijo}FechaDia`)?.value;
+                    periodoLabel.textContent = `Día: ${diaVal || '-'}`;
+                } else if (tipo === 'mes') {
+                    const mesVal = document.getElementById(`${prefijo}FechaMes`)?.value;
+                    periodoLabel.textContent = `Mes: ${mesVal || '-'}`;
+                } else if (tipo === 'anio') {
+                    const anioVal = document.getElementById(`${prefijo}FechaAnio`)?.value;
+                    periodoLabel.textContent = `Año: ${anioVal || '-'}`;
+                } else {
+                    periodoLabel.textContent = `Histórico Completo (${result.data ? result.data.length : 0} movimientos)`;
+                }
+            }
+
+            // Renderizar Filas de la Tabla
+            if (!result.data || result.data.length === 0) {
+                if (empty) empty.classList.remove('hidden');
+                if (tableBody) tableBody.innerHTML = '';
+                return;
+            }
+
+            if (empty) empty.classList.add('hidden');
+
+            let html = '';
+            result.data.forEach(tx => {
+                const tip = String(tx.tipo || '').toUpperCase();
+                let badgeClass = 'bg-slate-100 text-slate-800';
+                if (tip === 'INGRESO' || tip === 'DEPOSITO') {
+                    badgeClass = 'bg-emerald-100 text-emerald-800';
+                } else if (tip === 'RETIRO') {
+                    badgeClass = 'bg-amber-100 text-amber-900';
+                } else {
+                    badgeClass = 'bg-rose-100 text-rose-800';
+                }
+
+                const ent = Number(tx.entrada) || 0;
+                const sal = Number(tx.salida) || 0;
+                const saldRes = Number(tx.saldoResultante) || 0;
+
+                html += `
+                    <tr class="hover:bg-slate-50 transition border-b border-slate-100 text-slate-800">
+                        <td class="p-3 font-mono font-bold text-slate-900 text-[11px] whitespace-nowrap">${tx.folio}</td>
+                        <td class="p-3 whitespace-nowrap font-semibold">${tx.fecha}</td>
+                        <td class="p-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${badgeClass}">${tx.tipo}</span>
+                        </td>
+                        <td class="p-3 text-slate-600 font-medium">${tx.categoria || '-'}</td>
+                        <td class="p-3 text-slate-900 font-bold max-w-xs truncate" title="${tx.detalle}">${tx.detalle}</td>
+                        <td class="p-3 font-mono text-slate-700 whitespace-nowrap">${tx.documento || '-'}</td>
+                        <td class="p-3 text-slate-800 font-medium">${tx.persona || '-'}</td>
+                        <td class="p-3 text-right font-bold text-emerald-600 whitespace-nowrap">${ent > 0 ? '$' + formatMontoTotal(ent) : '-'}</td>
+                        <td class="p-3 text-right font-bold text-rose-600 whitespace-nowrap">${sal > 0 ? '$' + formatMontoTotal(sal) : '-'}</td>
+                        <td class="p-3 text-right font-black ${saldRes >= 0 ? 'text-slate-900' : 'text-rose-600'} whitespace-nowrap">$${formatMontoTotal(saldRes)}</td>
+                        <td class="p-3 text-center no-imprimir whitespace-nowrap">
+                            <button onclick="abrirComprobanteModal('${tx.folio}', '${cuenta}')" class="text-brand-700 hover:text-brand-900 p-1.5 rounded-lg hover:bg-brand-50 transition shadow-sm" title="Ver Comprobante Oficial">
+                                <i class="fa-solid fa-receipt text-sm"></i>
+                            </button>
+                            <button onclick="eliminarTransaccion('${tx.folio}', '${cuenta}')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded-lg hover:bg-rose-50 transition shadow-sm ml-1" title="Eliminar Movimiento">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            if (tableBody) tableBody.innerHTML = html;
+        }
+
+        function cambiarPeriodoCuenta(cuenta) {
+            const prefijo = cuenta.toLowerCase();
+            const tipo = document.getElementById(`${prefijo}TipoPeriodo`).value;
+            const wrapDia = document.getElementById(`wrap${cuenta === 'PETREOS' ? 'Petreos' : 'Transportes'}Dia`);
+            const wrapMes = document.getElementById(`wrap${cuenta === 'PETREOS' ? 'Petreos' : 'Transportes'}Mes`);
+            const wrapAnio = document.getElementById(`wrap${cuenta === 'PETREOS' ? 'Petreos' : 'Transportes'}Anio`);
+
+            if (wrapDia) wrapDia.classList.toggle('hidden', tipo !== 'dia');
+            if (wrapMes) wrapMes.classList.toggle('hidden', tipo !== 'mes');
+            if (wrapAnio) wrapAnio.classList.toggle('hidden', tipo !== 'anio');
+
+            cargarCuentaBancaria(cuenta, true);
+        }
+
+        function filtrarTablaCuenta(cuenta) {
+            const prefijo = cuenta.toLowerCase();
+            const q = (document.getElementById(`${prefijo}SearchInput`)?.value || '').toLowerCase().trim();
+            const tableBody = document.getElementById(`${prefijo}TableBody`);
+            if (!tableBody) return;
+
+            const rows = tableBody.querySelectorAll('tr');
+            rows.forEach(r => {
+                const text = r.textContent.toLowerCase();
+                r.style.display = text.includes(q) ? '' : 'none';
+            });
+        }
+
+        async function eliminarTransaccion(folio, cuenta) {
+            if (!confirm(`¿Está seguro de que desea eliminar la transacción con folio ${folio} de la cuenta de ${cuenta}? El saldo total se recalculará automáticamente.`)) {
+                return;
+            }
+
+            // Eliminar de LocalStorage
+            try {
+                const storageKey = `cuenta_${cuenta.toLowerCase()}_movimientos`;
+                let localList = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                localList = localList.filter(tx => tx.folio !== folio);
+                localStorage.setItem(storageKey, JSON.stringify(localList));
+            } catch (err) {}
+
+            // Eliminar en Google Apps Script
+            const scriptUrl = localStorage.getItem('gas_script_url');
+            if (scriptUrl) {
+                try {
+                    await fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'eliminarTransaccionCuenta',
+                            cuenta: cuenta,
+                            folio: folio
+                        })
+                    });
+                } catch (e) {
+                    console.warn('Error al llamar eliminación en Apps Script:', e);
+                }
+            }
+
+            AppCache.clear(`cuenta_${cuenta}`);
+            mostrarToast(`Transacción ${folio} eliminada y saldos recalculados.`, 'success');
+            cargarCuentaBancaria(cuenta, true);
+        }
+
+        // =========================================================
+        // COMPROBANTE OFICIAL (VOUCHER TICKET) IMPRIMIBLE Y PDF
+        // =========================================================
+        function abrirComprobanteModal(folio, cuenta, transaccionDirecta = null) {
+            let tx = transaccionDirecta;
+
+            if (!tx) {
+                const dataObj = (cuenta === 'PETREOS') ? cuentaPetreosActualData : cuentaTransportesActualData;
+                if (dataObj && Array.isArray(dataObj.data)) {
+                    tx = dataObj.data.find(item => item.folio === folio);
+                }
+                if (!tx) {
+                    const storageKey = `cuenta_${cuenta.toLowerCase()}_movimientos`;
+                    const localList = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                    tx = localList.find(item => item.folio === folio);
+                }
+            }
+
+            if (!tx) {
+                mostrarToast('No se encontró el detalle de la transacción solicitada.', 'error');
+                return;
+            }
+
+            comprobanteActual = tx;
+
+            const modal = document.getElementById('comprobanteCuentaModal');
+            document.getElementById('ticketNombreCuenta').textContent = `CUENTA OPERATIVA DE ${cuenta}`;
+            document.getElementById('ticketFolio').textContent = tx.folio;
+
+            const tipoBadge = document.getElementById('ticketTipoBadge');
+            const tip = String(tx.tipo || '').toUpperCase();
+            if (tip === 'INGRESO' || tip === 'DEPOSITO') {
+                tipoBadge.className = 'px-2.5 py-1 rounded-full text-xs font-black uppercase bg-emerald-100 text-emerald-800';
+                tipoBadge.textContent = 'DEPÓSITO / INGRESO (+)';
+            } else if (tip === 'RETIRO') {
+                tipoBadge.className = 'px-2.5 py-1 rounded-full text-xs font-black uppercase bg-amber-100 text-amber-900';
+                tipoBadge.textContent = 'RETIRO DE FONDOS (-)';
+            } else {
+                tipoBadge.className = 'px-2.5 py-1 rounded-full text-xs font-black uppercase bg-rose-100 text-rose-800';
+                tipoBadge.textContent = 'COMPRA / EGRESO (-)';
+            }
+
+            document.getElementById('ticketFecha').textContent = tx.fecha;
+            document.getElementById('ticketCategoria').textContent = tx.categoria || '-';
+            document.getElementById('ticketDetalle').textContent = tx.detalle || '-';
+
+            const rowDoc = document.getElementById('rowTicketDoc');
+            if (rowDoc) {
+                rowDoc.classList.toggle('hidden', !tx.documento);
+                document.getElementById('ticketDocumento').textContent = tx.documento || '-';
+            }
+
+            const rowPer = document.getElementById('rowTicketPersona');
+            if (rowPer) {
+                rowPer.classList.toggle('hidden', !tx.persona);
+                document.getElementById('ticketPersona').textContent = tx.persona || '-';
+            }
+
+            const rowNot = document.getElementById('rowTicketNotas');
+            if (rowNot) {
+                rowNot.classList.toggle('hidden', !tx.notas);
+                document.getElementById('ticketNotas').textContent = tx.notas || '-';
+            }
+
+            const montoEl = document.getElementById('ticketMonto');
+            if (montoEl) {
+                montoEl.textContent = `$ ${formatMontoTotal(tx.monto || tx.entrada || tx.salida || 0)}`;
+                if (tip === 'INGRESO' || tip === 'DEPOSITO') {
+                    montoEl.className = 'text-2xl sm:text-3xl font-black text-emerald-400';
+                } else if (tip === 'RETIRO') {
+                    montoEl.className = 'text-2xl sm:text-3xl font-black text-amber-400';
+                } else {
+                    montoEl.className = 'text-2xl sm:text-3xl font-black text-rose-400';
+                }
+            }
+
+            document.getElementById('ticketSaldoResultante').textContent = `$ ${formatMontoTotal(tx.saldoResultante || 0)}`;
+
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function cerrarComprobanteModal() {
+            const modal = document.getElementById('comprobanteCuentaModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function imprimirComprobanteTicket() {
+            window.print();
+        }
+
+        function descargarComprobanteTicketPDF() {
+            const ticketEl = document.getElementById('comprobanteTicketContainer');
+            if (!ticketEl || !comprobanteActual) {
+                mostrarToast('No hay comprobante cargado para exportar.', 'warning');
+                return;
+            }
+
+            mostrarToast('Generando comprobante en formato PDF...', 'info');
+
+            const opt = {
+                margin: [8, 8, 8, 8],
+                filename: `Comprobante_${comprobanteActual.folio}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a5', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(ticketEl).save().then(() => {
+                mostrarToast('Comprobante PDF descargado exitosamente.', 'success');
+            }).catch(err => {
+                console.error('Error al generar PDF de comprobante:', err);
+                mostrarToast('Error al exportar PDF: ' + err.message, 'error');
+            });
+        }
+
+        // =========================================================
+        // EXPORTACIÓN A EXCEL Y PDF DEL ESTADO DE CUENTA
+        // =========================================================
+        function descargarEstadoCuentaExcel(cuenta) {
+            const dataObj = (cuenta === 'PETREOS') ? cuentaPetreosActualData : cuentaTransportesActualData;
+            if (!dataObj || !dataObj.data || dataObj.data.length === 0) {
+                mostrarToast(`No hay movimientos en la cuenta de ${cuenta} para exportar.`, 'warning');
+                return;
+            }
+
+            const stats = dataObj.estadisticas || {};
+            let ws_data = [];
+
+            // Membrete
+            ws_data.push(['FERRETERIA FERROGAR, S.A DE C.V', '', '', '', '', '', '', '', '', '']);
+            ws_data.push([`LIBRO MAYOR Y CONTROL DE CUENTA - ${cuenta.toUpperCase()}`, '', '', '', '', '', '', '', '', '']);
+            ws_data.push([`Saldo Total en Cuenta: $${formatMontoTotal(dataObj.saldoTotal || 0)}`, '', '', '', '', '', '', '', '', '']);
+            ws_data.push(['']);
+
+            // Cabeceras
+            ws_data.push(['FOLIO', 'FECHA', 'TIPO', 'CATEGORÍA', 'DETALLE / PROVEEDOR / CLIENTE', 'N° DOCUMENTO', 'RESPONSABLE', 'ENTRADA (+)', 'SALIDA (-)', 'SALDO RESULTANTE']);
+
+            // Filas
+            dataObj.data.forEach(tx => {
+                ws_data.push([
+                    tx.folio || '',
+                    tx.fecha || '',
+                    tx.tipo || '',
+                    tx.categoria || '',
+                    tx.detalle || '',
+                    tx.documento || '',
+                    tx.persona || '',
+                    Number(tx.entrada || 0),
+                    Number(tx.salida || 0),
+                    Number(tx.saldoResultante || 0)
+                ]);
+            });
+
+            // Fila de Totales
+            ws_data.push(['', '', '', '', 'TOTALES DEL PERÍODO', '', '', Number(stats.totalIngresos || 0), Number((stats.totalEgresos || 0) + (stats.totalRetiros || 0)), Number(dataObj.saldoTotal || 0)]);
+
+            const ws = XLSX.utils.aoa_to_sheet(ws_data);
+
+            ws['!merges'] = [
+                { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } },
+                { s: { r: 1, c: 0 }, e: { r: 1, c: 9 } },
+                { s: { r: 2, c: 0 }, e: { r: 2, c: 9 } }
+            ];
+
+            ws['!cols'] = [
+                { wch: 16 }, // Folio
+                { wch: 12 }, // Fecha
+                { wch: 14 }, // Tipo
+                { wch: 22 }, // Categoria
+                { wch: 38 }, // Detalle
+                { wch: 18 }, // Doc
+                { wch: 22 }, // Persona
+                { wch: 15 }, // Entrada
+                { wch: 15 }, // Salida
+                { wch: 18 }  // Saldo
+            ];
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, `Cuenta_${cuenta}`);
+            XLSX.writeFile(wb, `Estado_Cuenta_${cuenta}_${obtenerFechaLocal()}.xlsx`);
+            mostrarToast(`Estado de cuenta de ${cuenta} descargado en Excel.`, 'success');
+        }
+
+        function descargarEstadoCuentaPDF(cuenta) {
+            const containerId = (cuenta === 'PETREOS') ? 'petreosDocContainer' : 'transportesDocContainer';
+            const element = document.getElementById(containerId);
+            const dataObj = (cuenta === 'PETREOS') ? cuentaPetreosActualData : cuentaTransportesActualData;
+
+            if (!element || !dataObj || !dataObj.data || dataObj.data.length === 0) {
+                mostrarToast(`No hay movimientos en la cuenta de ${cuenta} para exportar a PDF.`, 'warning');
+                return;
+            }
+
+            mostrarToast(`Generando PDF del libro mayor de ${cuenta}...`, 'info');
+
+            const opt = {
+                margin: [8, 8, 8, 8],
+                filename: `Estado_Cuenta_${cuenta}_${obtenerFechaLocal()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'letter', orientation: 'landscape' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                mostrarToast(`PDF de la cuenta de ${cuenta} descargado exitosamente.`, 'success');
+            }).catch(err => {
+                console.error(`Error al generar PDF de ${cuenta}:`, err);
+                mostrarToast('Error al exportar PDF: ' + err.message, 'error');
+            });
         }
     </script>
 </body>
