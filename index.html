@@ -1519,6 +1519,7 @@
                                 <th class="p-3">Detalle / Proveedor / Cliente</th>
                                 <th class="p-3">N° Doc</th>
                                 <th class="p-3">Responsable</th>
+                                <th class="p-3 text-center">Evidencias</th>
                                 <th class="p-3 text-right text-emerald-700">Entrada (+)</th>
                                 <th class="p-3 text-right text-rose-700">Salida (-)</th>
                                 <th class="p-3 text-right">Saldo Resultante</th>
@@ -1741,6 +1742,7 @@
                                 <th class="p-3">Detalle / Proveedor / Cliente</th>
                                 <th class="p-3">N° Doc</th>
                                 <th class="p-3">Responsable</th>
+                                <th class="p-3 text-center">Evidencias</th>
                                 <th class="p-3 text-right text-emerald-700">Entrada (+)</th>
                                 <th class="p-3 text-right text-rose-700">Salida (-)</th>
                                 <th class="p-3 text-right">Saldo Resultante</th>
@@ -2642,9 +2644,14 @@
                                 <i class="fa-solid fa-file-code text-purple-600"></i>
                                 <span>Información de la Factura / JSON Vinculado</span>
                             </div>
-                            <button type="button" onclick="toggleVerJsonFicha()" class="text-[11px] text-purple-700 hover:text-purple-900 font-bold underline flex items-center">
-                                <i class="fa-solid fa-code mr-1"></i> <span id="btnToggleJsonFichaTexto">Ver JSON sin procesar</span>
-                            </button>
+                            <div class="flex items-center space-x-2">
+                                <button type="button" onclick="abrirModalAdjuntarJsonFicha()" class="text-[11px] text-purple-700 hover:text-purple-900 font-bold underline flex items-center no-imprimir">
+                                    <i class="fa-solid fa-pen mr-1"></i> <span>Actualizar / Cambiar JSON</span>
+                                </button>
+                                <button type="button" onclick="toggleVerJsonFicha()" class="text-[11px] text-purple-700 hover:text-purple-900 font-bold underline flex items-center">
+                                    <i class="fa-solid fa-code mr-1"></i> <span id="btnToggleJsonFichaTexto">Ver JSON sin procesar</span>
+                                </button>
+                            </div>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                             <div>
@@ -2679,18 +2686,41 @@
                         </div>
                     </div>
 
+                    <!-- CAJA CUANDO NO TIENE JSON: CLICK PARA AGREGAR -->
+                    <div id="fichaSinJsonContainer" onclick="abrirModalAdjuntarJsonFicha()" class="border-2 border-dashed border-purple-300 hover:border-purple-500 bg-purple-50/50 hover:bg-purple-50 rounded-xl p-4 text-center cursor-pointer transition group no-imprimir">
+                        <div class="flex flex-col items-center justify-center space-y-1">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 group-hover:bg-purple-200 text-purple-700 flex items-center justify-center text-lg transition shadow-xs">
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                            </div>
+                            <span class="text-xs font-black text-purple-900">Sin Factura / JSON adjunto</span>
+                            <p class="text-[11px] text-purple-700 font-medium">Haga clic aquí para adjuntar archivo JSON o pegar contenido DTE a este movimiento.</p>
+                        </div>
+                    </div>
+
                     <!-- SECCIÓN DE EVIDENCIAS: FOTO ADJUNTA Y FIRMA DIGITAL -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                         <!-- Foto Adjunta -->
-                        <div class="border border-slate-200 rounded-xl p-3.5 space-y-2 bg-slate-50">
+                        <div class="border border-slate-200 rounded-xl p-3.5 space-y-2 bg-slate-50 flex flex-col justify-between">
                             <div class="flex justify-between items-center">
                                 <span class="text-xs font-bold text-slate-800 flex items-center">
                                     <i class="fa-solid fa-camera text-brand-600 mr-1.5"></i> Foto Adjunta del Movimiento:
                                 </span>
+                                <button id="btnCambiarFotoFicha" type="button" onclick="document.getElementById('inputFotoPosteriorFicha').click()" class="hidden text-[11px] text-brand-700 hover:text-brand-900 font-bold underline no-imprimir">
+                                    <i class="fa-solid fa-camera-rotate mr-1"></i>Cambiar Foto
+                                </button>
                             </div>
-                            <div id="fichaFotoContent" class="text-center py-2 flex flex-col items-center justify-center min-h-[120px]">
+                            <div id="fichaFotoContent" class="text-center py-2 flex flex-col items-center justify-center min-h-[120px] flex-grow">
                                 <img id="fichaFotoImg" src="" class="hidden max-h-48 max-w-full rounded-lg border border-slate-300 shadow cursor-pointer hover:opacity-95 transition" onclick="ampliarFotoFicha()" title="Haga clic para ver en tamaño completo">
-                                <span id="fichaSinFotoTexto" class="text-xs text-slate-400 italic">No se adjuntó fotografía para este movimiento.</span>
+                                <div id="fichaSinFotoContent" onclick="document.getElementById('inputFotoPosteriorFicha').click()" class="w-full border-2 border-dashed border-sky-300 hover:border-sky-500 bg-sky-50/50 hover:bg-sky-50 rounded-xl p-4 text-center cursor-pointer transition group no-imprimir">
+                                    <div class="flex flex-col items-center justify-center space-y-1">
+                                        <div class="w-9 h-9 rounded-full bg-sky-100 group-hover:bg-sky-200 text-sky-700 flex items-center justify-center text-base transition shadow-xs">
+                                            <i class="fa-solid fa-camera"></i>
+                                        </div>
+                                        <span class="text-xs font-bold text-sky-900">Sin fotografía adjunta</span>
+                                        <p class="text-[11px] text-sky-700">Haga clic aquí para tomar o subir una fotografía del comprobante.</p>
+                                    </div>
+                                </div>
+                                <span id="fichaSinFotoTexto" class="hidden text-xs text-slate-400 italic">No se adjuntó fotografía para este movimiento.</span>
                             </div>
                         </div>
 
@@ -2700,10 +2730,22 @@
                                 <span class="text-xs font-bold text-slate-800 flex items-center">
                                     <i class="fa-solid fa-signature text-brand-600 mr-1.5"></i> Firma Digital de Conformidad:
                                 </span>
+                                <button id="btnCambiarFirmaFicha" type="button" onclick="abrirModalFirmaPosterior()" class="hidden text-[11px] text-brand-700 hover:text-brand-900 font-bold underline no-imprimir">
+                                    <i class="fa-solid fa-pen-nib mr-1"></i>Cambiar Firma
+                                </button>
                             </div>
                             <div id="fichaFirmaContent" class="text-center py-2 flex flex-col items-center justify-center flex-grow min-h-[120px]">
                                 <img id="fichaFirmaImg" src="" class="hidden max-h-20 max-w-full mb-1">
-                                <span id="fichaSinFirmaTexto" class="text-xs text-slate-400 italic">Firma manuscrita en documento físico.</span>
+                                <div id="fichaSinFirmaContent" onclick="abrirModalFirmaPosterior()" class="w-full border-2 border-dashed border-emerald-300 hover:border-emerald-500 bg-emerald-50/50 hover:bg-emerald-50 rounded-xl p-4 text-center cursor-pointer transition group no-imprimir mb-2">
+                                    <div class="flex flex-col items-center justify-center space-y-1">
+                                        <div class="w-9 h-9 rounded-full bg-emerald-100 group-hover:bg-emerald-200 text-emerald-700 flex items-center justify-center text-base transition shadow-xs">
+                                            <i class="fa-solid fa-signature"></i>
+                                        </div>
+                                        <span class="text-xs font-bold text-emerald-900">Sin firma digital</span>
+                                        <p class="text-[11px] text-emerald-700">Haga clic aquí para firmar digitalmente la recepción / entrega.</p>
+                                    </div>
+                                </div>
+                                <span id="fichaSinFirmaTexto" class="hidden text-xs text-slate-400 italic">Firma manuscrita en documento físico.</span>
                                 <div class="w-48 border-t border-slate-400 pt-1 mt-2">
                                     <span class="block font-bold text-slate-900 text-xs" id="fichaFirmaPersona">-</span>
                                     <span class="text-[10px] text-slate-500 font-semibold">Responsable / Quien Retira o Recibe</span>
@@ -2756,6 +2798,115 @@
             </button>
             <img id="imgZoomFoto" src="" class="max-h-[80vh] max-w-full object-contain rounded-xl">
             <p class="text-xs text-slate-500 pt-2 font-semibold">Fotografía adjunta de la transacción</p>
+        </div>
+    </div>
+
+    <!-- INPUT OCULTO PARA TOMAR O SUBIR FOTO POSTERIOR EN FICHA -->
+    <input type="file" id="inputFotoPosteriorFicha" accept="image/*" capture="environment" class="hidden" onchange="guardarFotoPosteriorFicha(event)">
+
+    <!-- ================= MODAL AUXILIAR: ADJUNTAR / EDITAR JSON EN FICHA ================= -->
+    <div id="modalAdjuntarJsonFicha" class="fixed inset-0 bg-slate-900 bg-opacity-75 z-[60] flex items-center justify-center p-3 hidden overflow-y-auto no-imprimir">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl my-auto border border-slate-200">
+            <div class="flex justify-between items-center border-b pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-purple-600 text-white p-2 rounded-xl text-base shadow">
+                        <i class="fa-solid fa-file-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-slate-900">Adjuntar Factura / JSON</h3>
+                        <p class="text-xs text-slate-500" id="subtituloModalAdjuntarJson">Vincular DTE al movimiento</p>
+                    </div>
+                </div>
+                <button type="button" onclick="cerrarModalAdjuntarJsonFicha()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Cargar Archivo .json:</label>
+                    <input type="file" id="inputArchivoJsonPosterior" accept=".json,application/json" onchange="procesarArchivoJsonPosterior(event)" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-100 file:text-purple-800 hover:file:bg-purple-200 cursor-pointer border border-slate-200 rounded-lg p-1">
+                </div>
+
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-2 text-[10px] uppercase font-bold text-slate-400">O pegar contenido JSON</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Texto JSON (DTE Ministerio de Hacienda u otro):</label>
+                    <textarea id="textoJsonPosterior" rows="5" placeholder='Pegue aquí el contenido {...}' oninput="procesarTextoJsonPosterior()" class="w-full font-mono text-[11px] p-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
+                </div>
+
+                <div id="previewJsonPosterior" class="hidden p-3 bg-purple-50 border border-purple-200 rounded-xl space-y-1">
+                    <div class="font-bold text-purple-900 flex items-center justify-between">
+                        <span><i class="fa-solid fa-circle-check text-purple-600 mr-1"></i> DTE Detectado:</span>
+                        <span id="previewJsonPosteriorTotal" class="font-black text-emerald-700 text-sm">$0.00</span>
+                    </div>
+                    <p class="text-[11px] text-slate-700"><strong>Emisor / Proveedor:</strong> <span id="previewJsonPosteriorEmisor">-</span></p>
+                    <p class="text-[11px] text-slate-700"><strong>N° Control / Factura:</strong> <span id="previewJsonPosteriorNumero">-</span></p>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-2 pt-3 border-t">
+                <button type="button" onclick="cerrarModalAdjuntarJsonFicha()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                    Cancelar
+                </button>
+                <button type="button" onclick="guardarJsonPosteriorFicha()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition shadow flex items-center space-x-1.5">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Guardar JSON en Movimiento</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL AUXILIAR: FIRMA DIGITAL EN FICHA ================= -->
+    <div id="modalFirmaPosterior" class="fixed inset-0 bg-slate-900 bg-opacity-75 z-[60] flex items-center justify-center p-3 hidden overflow-y-auto no-imprimir">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl my-auto border border-slate-200">
+            <div class="flex justify-between items-center border-b pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-emerald-600 text-white p-2 rounded-xl text-base shadow">
+                        <i class="fa-solid fa-signature"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-slate-900">Firma Digital de Conformidad</h3>
+                        <p class="text-xs text-slate-500" id="subtituloModalFirmaPosterior">Registrar firma de entrega / recepción</p>
+                    </div>
+                </div>
+                <button type="button" onclick="cerrarModalFirmaPosterior()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nombre de quien firma / retira / recibe:</label>
+                    <input type="text" id="inputPersonaFirmaPosterior" placeholder="Ej: Juan Pérez" class="w-full text-xs p-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold">
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block font-bold text-slate-700">Firme dentro del recuadro (táctil o ratón):</label>
+                        <button type="button" onclick="limpiarCanvasFirmaPosterior()" class="text-[11px] text-rose-600 hover:text-rose-800 font-bold">
+                            <i class="fa-solid fa-eraser mr-1"></i>Limpiar
+                        </button>
+                    </div>
+                    <div class="border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden flex items-center justify-center">
+                        <canvas id="canvasFirmaPosterior" width="380" height="150" class="cursor-crosshair bg-white touch-none w-full max-w-full"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-2 pt-3 border-t">
+                <button type="button" onclick="cerrarModalFirmaPosterior()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                    Cancelar
+                </button>
+                <button type="button" onclick="guardarFirmaPosteriorFicha()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition shadow flex items-center space-x-1.5">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Guardar Firma</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -7071,6 +7222,24 @@
                 const sal = Number(tx.salida) || 0;
                 const saldRes = Number(tx.saldoResultante) || 0;
 
+                const tieneJson = !!(tx.hasJson || (tx.jsonData && String(tx.jsonData).trim().length > 5));
+                const tieneFoto = !!(tx.foto && String(tx.foto).trim().length > 20);
+                const tieneFirma = !!(tx.firma && String(tx.firma).trim().length > 20);
+
+                const badgeJson = tieneJson 
+                    ? `<button type="button" onclick="abrirFichaDetalladaMovimiento('${tx.folio}', '${cuenta}')" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-purple-100 text-purple-800 hover:bg-purple-200 border border-purple-200 transition" title="Factura / JSON Vinculado (Clic para ver)"><i class="fa-solid fa-file-code mr-1"></i>JSON</button>`
+                    : `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-400" title="Sin JSON"><i class="fa-solid fa-file-code mr-0.5 opacity-40"></i>-</span>`;
+
+                const badgeFoto = tieneFoto 
+                    ? `<button type="button" onclick="abrirFichaDetalladaMovimiento('${tx.folio}', '${cuenta}')" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-sky-100 text-sky-800 hover:bg-sky-200 border border-sky-200 transition" title="Fotografía Adjunta (Clic para ver)"><i class="fa-solid fa-camera mr-1"></i>Foto</button>`
+                    : `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-400" title="Sin Foto"><i class="fa-solid fa-camera mr-0.5 opacity-40"></i>-</span>`;
+
+                const badgeFirma = tieneFirma 
+                    ? `<button type="button" onclick="abrirFichaDetalladaMovimiento('${tx.folio}', '${cuenta}')" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border border-emerald-200 transition" title="Firma Registrada (Clic para ver)"><i class="fa-solid fa-signature mr-1"></i>Firma</button>`
+                    : `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-400" title="Sin Firma"><i class="fa-solid fa-signature mr-0.5 opacity-40"></i>-</span>`;
+
+                const evidenciasHtml = `<div class="inline-flex items-center justify-center space-x-1">${badgeJson}${badgeFoto}${badgeFirma}</div>`;
+
                 html += `
                     <tr class="hover:bg-slate-50 transition border-b border-slate-100 text-slate-800">
                         <td class="p-3 font-mono font-bold text-slate-900 text-[11px] whitespace-nowrap">
@@ -7087,6 +7256,7 @@
                         <td class="p-3 text-slate-900 font-bold max-w-xs truncate" title="${tx.detalle}">${tx.detalle}</td>
                         <td class="p-3 font-mono text-slate-700 whitespace-nowrap">${tx.documento || '-'}</td>
                         <td class="p-3 text-slate-800 font-medium">${tx.persona || '-'}</td>
+                        <td class="p-3 text-center whitespace-nowrap">${evidenciasHtml}</td>
                         <td class="p-3 text-right font-bold text-emerald-600 whitespace-nowrap">${ent > 0 ? '$' + formatMontoTotal(ent) : '-'}</td>
                         <td class="p-3 text-right font-bold text-rose-600 whitespace-nowrap">${sal > 0 ? '$' + formatMontoTotal(sal) : '-'}</td>
                         <td class="p-3 text-right font-black ${saldRes >= 0 ? 'text-slate-900' : 'text-rose-600'} whitespace-nowrap">$${formatMontoTotal(saldRes)}</td>
@@ -7254,7 +7424,10 @@
 
             // 1. SECCIÓN FACTURA / JSON ADJUNTO
             const wrapJsonFicha = document.getElementById('fichaJsonContainer');
-            if (tx.jsonData || tx.hasJson) {
+            const sinJsonContainer = document.getElementById('fichaSinJsonContainer');
+            const tieneJsonMov = !!(tx.hasJson || (tx.jsonData && String(tx.jsonData).trim().length > 5));
+
+            if (tieneJsonMov) {
                 try {
                     let parsedJson = typeof tx.jsonData === 'object' ? tx.jsonData : JSON.parse(tx.jsonData || '{}');
                     let emisor = '';
@@ -7287,11 +7460,14 @@
                     document.getElementById('fichaJsonRawText').value = JSON.stringify(parsedJson, null, 2);
 
                     if (wrapJsonFicha) wrapJsonFicha.classList.remove('hidden');
+                    if (sinJsonContainer) sinJsonContainer.classList.add('hidden');
                 } catch (e) {
                     if (wrapJsonFicha) wrapJsonFicha.classList.add('hidden');
+                    if (sinJsonContainer) sinJsonContainer.classList.remove('hidden');
                 }
             } else {
                 if (wrapJsonFicha) wrapJsonFicha.classList.add('hidden');
+                if (sinJsonContainer) sinJsonContainer.classList.remove('hidden');
             }
 
             // Ocultar raw JSON inicialmente
@@ -7302,39 +7478,52 @@
 
             // 2. SECCIÓN FOTOGRAFÍA ADJUNTA
             const fotoImg = document.getElementById('fichaFotoImg');
+            const sinFotoContent = document.getElementById('fichaSinFotoContent');
             const sinFotoTxt = document.getElementById('fichaSinFotoTexto');
-            if (tx.foto && tx.foto.length > 20) {
+            const btnCambiarFoto = document.getElementById('btnCambiarFotoFicha');
+
+            if (tx.foto && String(tx.foto).trim().length > 20) {
                 if (fotoImg) {
                     fotoImg.src = tx.foto;
                     fotoImg.classList.remove('hidden');
                 }
+                if (sinFotoContent) sinFotoContent.classList.add('hidden');
                 if (sinFotoTxt) sinFotoTxt.classList.add('hidden');
+                if (btnCambiarFoto) btnCambiarFoto.classList.remove('hidden');
             } else {
                 if (fotoImg) {
                     fotoImg.src = '';
                     fotoImg.classList.add('hidden');
                 }
-                if (sinFotoTxt) sinFotoTxt.classList.remove('hidden');
+                if (sinFotoContent) sinFotoContent.classList.remove('hidden');
+                if (sinFotoTxt) sinFotoTxt.classList.add('hidden');
+                if (btnCambiarFoto) btnCambiarFoto.classList.add('hidden');
             }
 
             // 3. SECCIÓN FIRMA DIGITAL
             const firmaImg = document.getElementById('fichaFirmaImg');
+            const sinFirmaContent = document.getElementById('fichaSinFirmaContent');
             const sinFirmaTxt = document.getElementById('fichaSinFirmaTexto');
+            const btnCambiarFirma = document.getElementById('btnCambiarFirmaFicha');
             const firmaPersona = document.getElementById('fichaFirmaPersona');
             if (firmaPersona) firmaPersona.textContent = tx.persona || 'Responsable Registrado';
 
-            if (tx.firma && tx.firma.length > 20) {
+            if (tx.firma && String(tx.firma).trim().length > 20) {
                 if (firmaImg) {
                     firmaImg.src = tx.firma;
                     firmaImg.classList.remove('hidden');
                 }
+                if (sinFirmaContent) sinFirmaContent.classList.add('hidden');
                 if (sinFirmaTxt) sinFirmaTxt.classList.add('hidden');
+                if (btnCambiarFirma) btnCambiarFirma.classList.remove('hidden');
             } else {
                 if (firmaImg) {
                     firmaImg.src = '';
                     firmaImg.classList.add('hidden');
                 }
-                if (sinFirmaTxt) sinFirmaTxt.classList.remove('hidden');
+                if (sinFirmaContent) sinFirmaContent.classList.remove('hidden');
+                if (sinFirmaTxt) sinFirmaTxt.classList.add('hidden');
+                if (btnCambiarFirma) btnCambiarFirma.classList.add('hidden');
             }
 
             if (modal) modal.classList.remove('hidden');
@@ -7365,6 +7554,333 @@
             }).catch(() => {
                 mostrarToast('Error al copiar el texto JSON.', 'error');
             });
+        }
+
+        // =========================================================
+        // GESTIÓN Y PERSISTENCIA DE EVIDENCIAS POSTERIORES
+        // (JSON / FACTURAS, FOTOGRAFÍAS Y FIRMAS DIGITALES)
+        // =========================================================
+        let jsonPosteriorDetectado = null;
+        let firmaPosteriorHasDrawn = false;
+        let canvasFirmaPosteriorInit = false;
+
+        async function persistirEvidenciasMovimiento(cuenta, folio, nuevasEvidencias) {
+            if (!cuenta || !folio || !nuevasEvidencias) return;
+            const prefijo = cuenta.toLowerCase();
+            const storageKey = `cuenta_${prefijo}_movimientos`;
+
+            // 1. Actualizar en localStorage
+            let localList = [];
+            try {
+                localList = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            } catch (e) {
+                localList = [];
+            }
+
+            let foundTx = null;
+            for (let i = 0; i < localList.length; i++) {
+                if (String(localList[i].folio).trim() === String(folio).trim()) {
+                    if (nuevasEvidencias.jsonData !== undefined) {
+                        localList[i].jsonData = nuevasEvidencias.jsonData;
+                        localList[i].hasJson = true;
+                    }
+                    if (nuevasEvidencias.foto !== undefined) {
+                        localList[i].foto = nuevasEvidencias.foto;
+                    }
+                    if (nuevasEvidencias.firma !== undefined) {
+                        localList[i].firma = nuevasEvidencias.firma;
+                    }
+                    if (nuevasEvidencias.persona !== undefined && nuevasEvidencias.persona) {
+                        localList[i].persona = nuevasEvidencias.persona;
+                    }
+                    foundTx = localList[i];
+                    break;
+                }
+            }
+            localStorage.setItem(storageKey, JSON.stringify(localList));
+
+            // 2. Actualizar en memoria activa
+            const activeData = (cuenta === 'PETREOS') ? cuentaPetreosActualData : cuentaTransportesActualData;
+            if (activeData && Array.isArray(activeData.data)) {
+                for (let i = 0; i < activeData.data.length; i++) {
+                    if (String(activeData.data[i].folio).trim() === String(folio).trim()) {
+                        if (nuevasEvidencias.jsonData !== undefined) {
+                            activeData.data[i].jsonData = nuevasEvidencias.jsonData;
+                            activeData.data[i].hasJson = true;
+                        }
+                        if (nuevasEvidencias.foto !== undefined) {
+                            activeData.data[i].foto = nuevasEvidencias.foto;
+                        }
+                        if (nuevasEvidencias.firma !== undefined) {
+                            activeData.data[i].firma = nuevasEvidencias.firma;
+                        }
+                        if (nuevasEvidencias.persona !== undefined && nuevasEvidencias.persona) {
+                            activeData.data[i].persona = nuevasEvidencias.persona;
+                        }
+                        if (!foundTx) foundTx = activeData.data[i];
+                        break;
+                    }
+                }
+            }
+
+            // 3. Actualizar comprobanteActual
+            if (comprobanteActual && String(comprobanteActual.folio).trim() === String(folio).trim()) {
+                if (nuevasEvidencias.jsonData !== undefined) {
+                    comprobanteActual.jsonData = nuevasEvidencias.jsonData;
+                    comprobanteActual.hasJson = true;
+                }
+                if (nuevasEvidencias.foto !== undefined) {
+                    comprobanteActual.foto = nuevasEvidencias.foto;
+                }
+                if (nuevasEvidencias.firma !== undefined) {
+                    comprobanteActual.firma = nuevasEvidencias.firma;
+                }
+                if (nuevasEvidencias.persona !== undefined && nuevasEvidencias.persona) {
+                    comprobanteActual.persona = nuevasEvidencias.persona;
+                }
+            }
+
+            // 4. Invalidar cachés
+            AppCache.invalidate(`cuenta_${prefijo}`);
+
+            // 5. Re-renderizar tabla de la cuenta y refrescar la ficha actual
+            if (activeData) {
+                renderizarCuentaBancaria(cuenta, activeData);
+            }
+            abrirFichaDetalladaMovimiento(folio, cuenta, foundTx || comprobanteActual);
+
+            // 6. Sincronizar en segundo plano con Google Apps Script backend
+            const scriptUrl = localStorage.getItem('gas_script_url');
+            if (scriptUrl) {
+                try {
+                    fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'actualizarEvidenciasMovimientoCuenta',
+                            cuenta: cuenta,
+                            folio: folio,
+                            evidencias: {
+                                jsonData: nuevasEvidencias.jsonData !== undefined ? nuevasEvidencias.jsonData : (foundTx?.jsonData || ''),
+                                foto: nuevasEvidencias.foto !== undefined ? nuevasEvidencias.foto : (foundTx?.foto || ''),
+                                firma: nuevasEvidencias.firma !== undefined ? nuevasEvidencias.firma : (foundTx?.firma || ''),
+                                persona: nuevasEvidencias.persona !== undefined ? nuevasEvidencias.persona : (foundTx?.persona || '')
+                            }
+                        })
+                    }).catch(e => console.warn('Sync evidencias error:', e));
+                } catch (e) {
+                    console.warn('Sync evidencias catch:', e);
+                }
+            }
+        }
+
+        // =========================================================
+        // ADJUNTAR / ACTUALIZAR JSON EN FICHA
+        // =========================================================
+        function abrirModalAdjuntarJsonFicha() {
+            if (!comprobanteActual) {
+                mostrarToast('No hay una ficha de movimiento activa.', 'warning');
+                return;
+            }
+            jsonPosteriorDetectado = null;
+            const sub = document.getElementById('subtituloModalAdjuntarJson');
+            if (sub) sub.textContent = `Movimiento: ${comprobanteActual.folio} (${comprobanteActual.cuentaOrigen})`;
+            const fileInput = document.getElementById('inputArchivoJsonPosterior');
+            if (fileInput) fileInput.value = '';
+            const txtArea = document.getElementById('textoJsonPosterior');
+            if (txtArea) txtArea.value = (comprobanteActual.jsonData && typeof comprobanteActual.jsonData === 'string') ? comprobanteActual.jsonData : '';
+            const preview = document.getElementById('previewJsonPosterior');
+            if (preview) preview.classList.add('hidden');
+
+            if (txtArea && txtArea.value.trim().length > 5) {
+                procesarTextoJsonPosterior();
+            }
+
+            const modal = document.getElementById('modalAdjuntarJsonFicha');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function cerrarModalAdjuntarJsonFicha() {
+            const modal = document.getElementById('modalAdjuntarJsonFicha');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function procesarArchivoJsonPosterior(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                const txtArea = document.getElementById('textoJsonPosterior');
+                if (txtArea) txtArea.value = text;
+                try {
+                    const parsed = JSON.parse(text);
+                    mostrarPreviewJsonPosterior(parsed);
+                } catch (err) {
+                    mostrarToast('El archivo no contiene un JSON válido.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function procesarTextoJsonPosterior() {
+            const text = (document.getElementById('textoJsonPosterior')?.value || '').trim();
+            const preview = document.getElementById('previewJsonPosterior');
+            if (!text) {
+                if (preview) preview.classList.add('hidden');
+                jsonPosteriorDetectado = null;
+                return;
+            }
+            try {
+                const parsed = JSON.parse(text);
+                mostrarPreviewJsonPosterior(parsed);
+            } catch (err) {
+                if (preview) preview.classList.add('hidden');
+                jsonPosteriorDetectado = null;
+            }
+        }
+
+        function mostrarPreviewJsonPosterior(obj) {
+            if (!obj || typeof obj !== 'object') return;
+            let emisor = '';
+            let numero = '';
+            let total = 0;
+
+            if (obj.identificacion || obj.emisor || obj.resumen) {
+                emisor = obj.emisor?.nombreComercial || obj.emisor?.nombre || '-';
+                numero = obj.identificacion?.numeroControl || obj.identificacion?.codigoGeneracion || '-';
+                total = parseFloat(obj.resumen?.totalPagar || obj.resumen?.montoTotalOperacion || obj.resumen?.totalCompra || 0);
+            } else {
+                emisor = obj.proveedor || obj.emisor || obj.cliente || obj.detalle || '-';
+                numero = obj.documento || obj.factura || obj.codigo || '-';
+                total = parseFloat(obj.monto || obj.total || 0);
+            }
+
+            jsonPosteriorDetectado = obj;
+
+            const emisorEl = document.getElementById('previewJsonPosteriorEmisor');
+            if (emisorEl) emisorEl.textContent = emisor;
+            const numEl = document.getElementById('previewJsonPosteriorNumero');
+            if (numEl) numEl.textContent = numero;
+            const totEl = document.getElementById('previewJsonPosteriorTotal');
+            if (totEl) totEl.textContent = `$${formatMontoTotal(total)}`;
+
+            const preview = document.getElementById('previewJsonPosterior');
+            if (preview) preview.classList.remove('hidden');
+        }
+
+        async function guardarJsonPosteriorFicha() {
+            if (!comprobanteActual) return;
+            const txt = (document.getElementById('textoJsonPosterior')?.value || '').trim();
+            if (!txt && !jsonPosteriorDetectado) {
+                mostrarToast('Por favor cargue un archivo .json o pegue el contenido JSON.', 'warning');
+                return;
+            }
+
+            let jsonString = '';
+            if (jsonPosteriorDetectado) {
+                jsonString = JSON.stringify(jsonPosteriorDetectado);
+            } else {
+                try {
+                    const parsed = JSON.parse(txt);
+                    jsonString = JSON.stringify(parsed);
+                } catch (e) {
+                    mostrarToast('El contenido no es un JSON válido.', 'error');
+                    return;
+                }
+            }
+
+            await persistirEvidenciasMovimiento(comprobanteActual.cuentaOrigen, comprobanteActual.folio, {
+                jsonData: jsonString,
+                hasJson: true
+            });
+
+            cerrarModalAdjuntarJsonFicha();
+            mostrarToast('Factura / JSON vinculado exitosamente al movimiento.', 'success');
+        }
+
+        // =========================================================
+        // ADJUNTAR / ACTUALIZAR FOTO EN FICHA
+        // =========================================================
+        async function guardarFotoPosteriorFicha(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !comprobanteActual) return;
+            try {
+                mostrarToast('Optimizando y adjuntando fotografía...', 'info');
+                const dataUrl = await comprimirImagen(file, 800, 0.75);
+                await persistirEvidenciasMovimiento(comprobanteActual.cuentaOrigen, comprobanteActual.folio, {
+                    foto: dataUrl
+                });
+                mostrarToast('Fotografía adjuntada con éxito al movimiento.', 'success');
+            } catch (err) {
+                console.error('Error al procesar foto posterior:', err);
+                mostrarToast('No se pudo procesar la fotografía.', 'error');
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        // =========================================================
+        // ADJUNTAR / ACTUALIZAR FIRMA DIGITAL EN FICHA
+        // =========================================================
+        function abrirModalFirmaPosterior() {
+            if (!comprobanteActual) {
+                mostrarToast('No hay una ficha de movimiento activa.', 'warning');
+                return;
+            }
+            const sub = document.getElementById('subtituloModalFirmaPosterior');
+            if (sub) sub.textContent = `Movimiento: ${comprobanteActual.folio} (${comprobanteActual.cuentaOrigen})`;
+
+            const inputPersona = document.getElementById('inputPersonaFirmaPosterior');
+            if (inputPersona) inputPersona.value = comprobanteActual.persona || '';
+
+            limpiarCanvasFirmaPosterior();
+
+            const modal = document.getElementById('modalFirmaPosterior');
+            if (modal) modal.classList.remove('hidden');
+
+            setTimeout(() => {
+                if (!canvasFirmaPosteriorInit) {
+                    setupCanvasDibujo('canvasFirmaPosterior', null, (hasDrawn) => { firmaPosteriorHasDrawn = hasDrawn; });
+                    canvasFirmaPosteriorInit = true;
+                }
+            }, 60);
+        }
+
+        function cerrarModalFirmaPosterior() {
+            const modal = document.getElementById('modalFirmaPosterior');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function limpiarCanvasFirmaPosterior() {
+            const canvas = document.getElementById('canvasFirmaPosterior');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            firmaPosteriorHasDrawn = false;
+        }
+
+        async function guardarFirmaPosteriorFicha() {
+            if (!comprobanteActual) return;
+            const canvas = document.getElementById('canvasFirmaPosterior');
+            if (!canvas || !firmaPosteriorHasDrawn) {
+                mostrarToast('Por favor dibuje la firma en el recuadro antes de guardar.', 'warning');
+                return;
+            }
+
+            const inputPersona = document.getElementById('inputPersonaFirmaPosterior');
+            const persona = inputPersona ? inputPersona.value.trim() : '';
+            const firmaDataUrl = canvas.toDataURL('image/png');
+
+            await persistirEvidenciasMovimiento(comprobanteActual.cuentaOrigen, comprobanteActual.folio, {
+                firma: firmaDataUrl,
+                persona: persona || comprobanteActual.persona
+            });
+
+            cerrarModalFirmaPosterior();
+            mostrarToast('Firma digital guardada exitosamente.', 'success');
         }
 
         function descargarFichaMovimientoExcel() {
@@ -7449,10 +7965,19 @@
             ws_data.push(['']);
 
             // Cabeceras
-            ws_data.push(['FOLIO', 'FECHA', 'TIPO', 'CATEGORÍA', 'DETALLE / PROVEEDOR / CLIENTE', 'N° DOCUMENTO', 'RESPONSABLE', 'ENTRADA (+)', 'SALIDA (-)', 'SALDO RESULTANTE']);
+            ws_data.push(['FOLIO', 'FECHA', 'TIPO', 'CATEGORÍA', 'DETALLE / PROVEEDOR / CLIENTE', 'N° DOCUMENTO', 'RESPONSABLE', 'EVIDENCIAS', 'ENTRADA (+)', 'SALIDA (-)', 'SALDO RESULTANTE']);
 
             // Filas
             dataObj.data.forEach(tx => {
+                const tieneJson = !!(tx.hasJson || (tx.jsonData && String(tx.jsonData).trim().length > 5));
+                const tieneFoto = !!(tx.foto && String(tx.foto).trim().length > 20);
+                const tieneFirma = !!(tx.firma && String(tx.firma).trim().length > 20);
+                let evList = [];
+                if (tieneJson) evList.push('JSON');
+                if (tieneFoto) evList.push('Foto');
+                if (tieneFirma) evList.push('Firma');
+                const evStr = evList.length > 0 ? evList.join(', ') : '-';
+
                 ws_data.push([
                     tx.folio || '',
                     tx.fecha || '',
@@ -7461,6 +7986,7 @@
                     tx.detalle || '',
                     tx.documento || '',
                     tx.persona || '',
+                    evStr,
                     Number(tx.entrada || 0),
                     Number(tx.salida || 0),
                     Number(tx.saldoResultante || 0)
@@ -7468,14 +7994,14 @@
             });
 
             // Fila de Totales
-            ws_data.push(['', '', '', '', 'TOTALES DEL PERÍODO', '', '', Number(stats.totalIngresos || 0), Number((stats.totalEgresos || 0) + (stats.totalRetiros || 0)), Number(dataObj.saldoTotal || 0)]);
+            ws_data.push(['', '', '', '', 'TOTALES DEL PERÍODO', '', '', '', Number(stats.totalIngresos || 0), Number((stats.totalEgresos || 0) + (stats.totalRetiros || 0)), Number(dataObj.saldoTotal || 0)]);
 
             const ws = XLSX.utils.aoa_to_sheet(ws_data);
 
             ws['!merges'] = [
-                { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } },
-                { s: { r: 1, c: 0 }, e: { r: 1, c: 9 } },
-                { s: { r: 2, c: 0 }, e: { r: 2, c: 9 } }
+                { s: { r: 0, c: 0 }, e: { r: 0, c: 10 } },
+                { s: { r: 1, c: 0 }, e: { r: 1, c: 10 } },
+                { s: { r: 2, c: 0 }, e: { r: 2, c: 10 } }
             ];
 
             ws['!cols'] = [
@@ -7486,6 +8012,7 @@
                 { wch: 38 }, // Detalle
                 { wch: 18 }, // Doc
                 { wch: 22 }, // Persona
+                { wch: 18 }, // Evidencias
                 { wch: 15 }, // Entrada
                 { wch: 15 }, // Salida
                 { wch: 18 }  // Saldo
