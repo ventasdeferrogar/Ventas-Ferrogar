@@ -2772,7 +2772,28 @@
                 sucursal: null,
                 nombre: 'Administrador General'
             },
+            'admin': {
+                usuario: 'Ferrogar',
+                contrasena: 'AdminFg',
+                rol: 'admin',
+                sucursal: null,
+                nombre: 'Administrador General'
+            },
+            'administrador': {
+                usuario: 'Ferrogar',
+                contrasena: 'AdminFg',
+                rol: 'admin',
+                sucursal: null,
+                nombre: 'Administrador General'
+            },
             'aguila': {
+                usuario: 'Aguila',
+                contrasena: 'Construgaraguila1',
+                rol: 'sucursal',
+                sucursal: 'CONSTRUGAR AGUILA',
+                nombre: 'Construgar Águila'
+            },
+            'construgar aguila': {
                 usuario: 'Aguila',
                 contrasena: 'Construgaraguila1',
                 rol: 'sucursal',
@@ -2786,7 +2807,21 @@
                 sucursal: 'CONSTRUGAR AGUILA',
                 nombre: 'Construgar Águila'
             },
+            'construgar águila': {
+                usuario: 'Aguila',
+                contrasena: 'Construgaraguila1',
+                rol: 'sucursal',
+                sucursal: 'CONSTRUGAR AGUILA',
+                nombre: 'Construgar Águila'
+            },
             'autopista': {
+                usuario: 'Autopista',
+                contrasena: 'AutopistaConstrugar',
+                rol: 'sucursal',
+                sucursal: 'CONSTRUGAR AUTOPISTA',
+                nombre: 'Construgar Autopista'
+            },
+            'construgar autopista': {
                 usuario: 'Autopista',
                 contrasena: 'AutopistaConstrugar',
                 rol: 'sucursal',
@@ -2800,7 +2835,21 @@
                 sucursal: 'FG COMALAPA',
                 nombre: 'FG Comalapa'
             },
+            'fg comalapa': {
+                usuario: 'Comalapa',
+                contrasena: 'FgComalapa2',
+                rol: 'sucursal',
+                sucursal: 'FG COMALAPA',
+                nombre: 'FG Comalapa'
+            },
             'hierrogar': {
+                usuario: 'Hierrogar',
+                contrasena: 'HierrogarFg',
+                rol: 'sucursal',
+                sucursal: 'FG HIERROGAR',
+                nombre: 'FG Hierrogar'
+            },
+            'fg hierrogar': {
                 usuario: 'Hierrogar',
                 contrasena: 'HierrogarFg',
                 rol: 'sucursal',
@@ -2823,7 +2872,30 @@
                 sucursal: 'FG VIÑEDO',
                 nombre: 'FG Viñedo'
             },
+            'fg viñedo': {
+                usuario: 'Viñedo',
+                contrasena: 'Ferrogarviñedo',
+                contrasenaAlt: 'Ferrogarvinedo',
+                rol: 'sucursal',
+                sucursal: 'FG VIÑEDO',
+                nombre: 'FG Viñedo'
+            },
+            'fg vinedo': {
+                usuario: 'Viñedo',
+                contrasena: 'Ferrogarviñedo',
+                contrasenaAlt: 'Ferrogarvinedo',
+                rol: 'sucursal',
+                sucursal: 'FG VIÑEDO',
+                nombre: 'FG Viñedo'
+            },
             'matriz': {
+                usuario: 'Matriz',
+                contrasena: 'Fgmatriz01',
+                rol: 'sucursal',
+                sucursal: 'FG MATRIZ',
+                nombre: 'FG Matriz'
+            },
+            'fg matriz': {
                 usuario: 'Matriz',
                 contrasena: 'Fgmatriz01',
                 rol: 'sucursal',
@@ -2905,7 +2977,9 @@
 
             const passValido = userConfig && (
                 userConfig.contrasena === passInput || 
-                (userConfig.contrasenaAlt && userConfig.contrasenaAlt === passInput)
+                (userConfig.contrasenaAlt && userConfig.contrasenaAlt === passInput) ||
+                userConfig.contrasena.toLowerCase() === passInput.toLowerCase() ||
+                (userConfig.contrasenaAlt && userConfig.contrasenaAlt.toLowerCase() === passInput.toLowerCase())
             );
 
             if (userConfig && passValido) {
@@ -6476,15 +6550,6 @@
             // Abrir comprobante / ficha oficial
             if (nuevaTransaccionFinal) {
                 abrirFichaDetalladaMovimiento(nuevaTransaccionFinal.folio, cuenta, nuevaTransaccionFinal);
-            }
-        }
-
-            // Recargar vista de cuenta
-            cargarCuentaBancaria(cuenta, true);
-
-            // Abrir comprobante oficial
-            if (nuevaTransaccionFinal) {
-                abrirComprobanteModal(nuevaTransaccionFinal.folio, cuenta, nuevaTransaccionFinal);
             }
         }
 
